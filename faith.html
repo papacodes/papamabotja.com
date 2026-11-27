@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Papa Mabotja</title>
+<meta name="description" content="Papa Mabotja, a follower of Jesus. Short messages from the Word, and Davar, the Bible study app, free on Google Play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>/* boot (see flow.js): runs before anything downloads, so photos are tracked from their first byte */
+(function(d,r){r.classList.add('js','lq');var t0=performance.now();
+setTimeout(function(){if(!window.flowReady)r.classList.remove('js')},4000);
+d.addEventListener('load',function(e){var i=e.target;if(i.tagName!=='IMG'||!i.hasAttribute('data-lq'))return;var fast=performance.now()-t0<250;
+(i.decode?i.decode().catch(function(){}):Promise.resolve()).then(function(){if(fast)i.classList.add('now');i.classList.add('ok');d.dispatchEvent(new Event('lq'))})},true);
+d.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'){i.classList.add('ok','now');d.dispatchEvent(new Event('lq'))}},true);
+})(document,document.documentElement)</script>
+<link rel="preload" as="image" href="assets/hero-crop.webp" imagesrcset="assets/hero-crop-800.webp 800w, assets/hero-crop.webp 1300w" imagesizes="100vw">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- Davar's own faces, for its section only; loaded without blocking the page -->
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="flow.css">
+<script src="flow.js" defer></script>
+<style>
+/* Faith-led papamabotja.com (2026-11-11). Images carry the page, words stay few.
+   Same tokens as the videos: cream / navy, faith blue, Bricolage, Instrument Serif italic for scripture. */
+:root {
+  --cream: #F2ECE1; --navy: #1C2A3F; --ink: #0E131C; --stone: #7A6D5D; --line: rgba(28,42,63,.14);
+  --faith: #2F5BFF; --faith-tint: #8FA8FF; --load: var(--faith);
+  --f-display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --f-body: "Geist", system-ui, -apple-system, sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --f-verse: "Instrument Serif", Georgia, serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gut: clamp(16px, 5vw, 64px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--navy); font-family: var(--f-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--faith); outline-offset: 4px; }
+.mono-lbl { font-family: var(--f-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+.dot { color: var(--faith); }
+
+/* reveal: see flow.css */
+
+/* Photo frames */
+.ph { position: relative; background: #121925; overflow: hidden; }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Nav ---------- */
+.top { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gut); color: #fff; }
+.top .pm { height: 30px; width: auto; color: #fff; }
+.top ul { display: flex; gap: clamp(18px, 3vw, 36px); list-style: none; }
+.top ul a { text-decoration: none; font-family: var(--f-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .85; padding-block: 6px; position: relative; }
+.top ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--faith); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.top ul a:hover { opacity: 1; } .top ul a:hover::after { transform: scaleX(1); }
+
+/* ---------- Hero: one photo, one verse ---------- */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; isolation: isolate; }
+.hero .ph { position: absolute; inset: 0; z-index: -2; }
+.hero .ph img { --pos: 60% 30%; } /* hero-crop: champagne glasses cropped out of the file */
+@media (max-aspect-ratio: 1/1) { .hero .ph img { --pos: 63% 30%; } }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8,11,17,.82) 0%, rgba(8,11,17,.35) 45%, rgba(8,11,17,.15) 70%, rgba(8,11,17,.45) 100%); }
+@media (min-aspect-ratio: 1/1) { .hero::after { background: linear-gradient(to right, rgba(8,11,17,.55), transparent 42%), linear-gradient(to top, rgba(8,11,17,.82) 0%, rgba(8,11,17,.35) 45%, rgba(8,11,17,.15) 70%, rgba(8,11,17,.45) 100%); } }
+.hero-in { padding: 0 var(--gut) clamp(40px, 8vh, 88px); display: grid; gap: 22px; }
+.hero .name { font-family: var(--f-body); font-weight: 600; font-size: 13px; letter-spacing: .34em; text-transform: uppercase; }
+.hero blockquote { font-family: var(--f-verse); font-style: italic; font-size: clamp(60px, 8vw, 132px); line-height: .92; letter-spacing: -0.02em; }
+.hero cite { font-style: normal; display: flex; align-items: center; gap: 14px; color: rgba(255,255,255,.8); }
+.hero cite::before { content: ""; width: 44px; height: 4px; background: var(--faith); }
+
+/* ---------- Statement ---------- */
+.stmt { padding: clamp(96px, 16vh, 168px) var(--gut); display: grid; justify-items: center; text-align: center; gap: 28px; }
+.stmt p { font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.035em; max-width: 19ch; text-wrap: balance; }
+.stmt p em { font-style: normal; color: var(--faith); }
+.stmt small { color: var(--stone); }
+
+/* ---------- Messages: a row of reels ---------- */
+.msgs { padding: 0 0 clamp(96px, 14vh, 150px); }
+.msgs-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 0 var(--gut) 28px; }
+.msgs h2, .about h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(40px, 6vw, 84px); line-height: .95; letter-spacing: -0.045em; }
+.msgs-head a { text-decoration: none; color: var(--stone); white-space: nowrap; }
+.msgs-head a:hover { color: var(--navy); }
+.reel-row { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(210px, 23vw, 300px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gut) 8px; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+.reel-row::-webkit-scrollbar { display: none; }
+.reel { scroll-snap-align: start; text-decoration: none; color: #fff; display: block; position: relative; }
+.reel .frame { aspect-ratio: 9 / 16; position: relative; overflow: hidden; background: #121925; }
+.reel .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.reel:hover .frame img { transform: scale(1.04); }
+.reel .frame::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(0,0,0,.72), transparent 50%); }
+.reel .cap { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; display: grid; gap: 6px; }
+.reel .cap b { font-family: var(--f-display); font-weight: 700; font-size: 22px; line-height: 1.05; letter-spacing: -0.02em; }
+.reel .cap span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.reel.soon .frame img { filter: saturate(.55) brightness(.8); }
+.reel.soon .cap span { opacity: 1; color: var(--faith-tint); }
+
+/* ---------- Image band ---------- */
+.band { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.band .ph { height: clamp(420px, 82vh, 860px); margin: 0; }
+@media (max-width: 760px) { .band .ph { height: 58vh; } }
+
+/* ---------- Pull quote ---------- */
+.pull { background: var(--ink); color: #fff; padding: clamp(110px, 18vh, 190px) var(--gut); display: grid; justify-items: center; text-align: center; gap: 30px; }
+.pull q { quotes: none; font-family: var(--f-display); font-weight: 800; font-size: clamp(54px, 10vw, 150px); line-height: .9; letter-spacing: -0.05em; max-width: 11ch; text-wrap: balance; }
+.pull q em { font-style: normal; color: var(--faith-tint); }
+.pull span { color: rgba(255,255,255,.62); }
+.pull blockquote { font-family: var(--f-verse); font-style: italic; font-size: clamp(40px, 6.4vw, 100px); line-height: 1.02; letter-spacing: -0.015em; max-width: 17ch; text-wrap: balance; }
+.pull blockquote em { color: var(--faith-tint); }
+.pull cite { font-style: normal; color: rgba(255,255,255,.72); display: grid; justify-items: center; gap: 18px; }
+.pull cite::before { content: ""; width: 44px; height: 4px; background: var(--faith); }
+
+/* ---------- About ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(36px, 6vw, 96px); padding: clamp(96px, 14vh, 150px) var(--gut); }
+.about .photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--navy); max-width: 100%; }
+.about .photo img { width: 100%; height: 100%; object-fit: cover; --pos: 50% 20%; }
+.about-copy { display: grid; gap: 24px; justify-items: start; }
+.about-copy p { font-size: clamp(18px, 1.6vw, 21px); max-width: 34ch; color: var(--navy); }
+.about-copy p + p { color: var(--stone); }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about .photo { max-width: 420px; } }
+
+/* ---------- Davar: the one ask on this page, in Davar's own brand ----------
+   Tokens from the Davar 2.0 design system (projects/davar/design-system.md): Night page, amber is the only colour
+   that speaks, Playfair for titles, Literata for reading, Plus Jakarta for UI. The faith blue stops here on purpose. */
+@property --rise { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.davar {
+  --dv-bg: #050508; --dv-fg: #E5E1E7; --dv-muted: #8E8E98; --dv-amber: #F59E0B; --dv-line: rgba(255,255,255,.10);
+  --dv-title: "Playfair Display", Georgia, serif; --dv-read: "Literata", Georgia, serif; --dv-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+  position: relative; isolation: isolate; overflow: hidden; background: var(--dv-bg); color: var(--dv-fg);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(40px, 6vw, 96px);
+  padding: clamp(96px, 15vh, 160px) var(--gut);
+}
+.davar::before { content: ""; position: absolute; z-index: -1; width: min(980px, 130vw); aspect-ratio: 1; right: -12%; top: 50%; transform: translateY(-50%);
+  background: radial-gradient(closest-side, rgba(245,158,11,.20), rgba(245,158,11,.05) 55%, transparent 78%); }
+.davar :focus-visible { outline-color: var(--dv-amber); }
+.dv-copy { display: grid; gap: 22px; justify-items: start; max-width: 540px; }
+.dv-brand { display: flex; align-items: center; gap: 14px; }
+.dv-brand img { width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 0 0 1px var(--dv-line), 0 10px 30px rgba(245,158,11,.22); }
+.dv-kick { font-family: var(--dv-ui); font-weight: 800; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--dv-amber); }
+.davar h2 { font-family: var(--dv-title); font-weight: 600; font-size: clamp(64px, 8.6vw, 124px); line-height: .95; letter-spacing: -0.02em; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .28em; }
+.davar .heb { font-family: "Frank Ruhl Libre", "Times New Roman", serif; font-weight: 500; font-size: .44em; color: var(--dv-amber); }
+.dv-gloss { font-family: var(--dv-read); font-style: italic; font-size: 15px; color: var(--dv-muted); margin-top: -14px; }
+.dv-lede { font-family: var(--dv-read); font-size: clamp(19px, 1.7vw, 22px); line-height: 1.6; max-width: 30ch; }
+.dv-feats { list-style: none; width: 100%; border-top: 1px solid var(--dv-line); font-family: var(--dv-ui); font-size: 15px; }
+.dv-feats li { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--dv-line); color: var(--dv-muted); }
+.dv-feats b { color: var(--dv-fg); font-weight: 600; }
+.dv-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 8px; }
+.dv-btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px 16px 22px; border-radius: 999px; background: var(--dv-amber); color: #1A1206; text-decoration: none;
+  font-family: var(--dv-ui); font-weight: 700; font-size: 16px; box-shadow: 0 12px 32px rgba(245,158,11,.22);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.dv-btn svg { width: 18px; height: 18px; }
+.dv-btn i { font-style: normal; transition: transform .45s var(--ease); }
+.dv-btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(245,158,11,.16), 0 18px 44px rgba(245,158,11,.34); }
+.dv-btn:hover i { transform: translateX(4px); }
+.dv-link { font-family: var(--dv-ui); font-weight: 600; font-size: 15px; color: var(--dv-fg); opacity: .8; text-underline-offset: 6px; text-decoration-color: var(--dv-amber); }
+.dv-link:hover { opacity: 1; }
+
+/* Three real screens from the app: the reader in front, the Scholar and compare behind */
+.dv-phones { position: relative; height: clamp(500px, 50vw, 700px); }
+.phone { --x: 0%; --r: 0deg; --s: 1; --rise: 0px;
+  position: absolute; top: 50%; left: 50%; width: clamp(200px, 18vw, 280px); aspect-ratio: 1228 / 2700; margin: 0;
+  border-radius: clamp(26px, 2.6vw, 38px); overflow: hidden; background: #000;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 0 0 7px #0B0B10, 0 0 0 8px rgba(255,255,255,.07), 0 40px 90px rgba(0,0,0,.75);
+  transform: translate(-50%, -50%) translate(var(--x), calc(var(--py, 0px) + var(--rise))) rotate(var(--r)) scale(var(--s));
+}
+.phone img { width: 100%; height: 100%; object-fit: cover; }
+.phone.reader { z-index: 3; }
+.phone.scholar { --x: -64%; --r: -7deg; --s: .84; z-index: 2; }
+.phone.compare { --x: 64%; --r: 7deg; --s: .84; z-index: 1; }
+.js .dv-phones .phone { opacity: 0; --rise: 70px; transition: opacity .9s var(--ease), --rise 1.2s var(--ease); }
+.js .dv-phones .phone.scholar { transition-delay: .12s; } .js .dv-phones .phone.compare { transition-delay: .22s; }
+.js .dv-phones.in .phone { opacity: 1; --rise: 0px; }
+.dv-phones.now .phone { transition: none; }
+
+@media (max-width: 900px) {
+  .davar { grid-template-columns: 1fr; }
+  .davar::before { right: auto; left: 50%; top: auto; bottom: -20%; transform: translateX(-50%); }
+  .davar { padding-bottom: clamp(56px, 9vh, 96px); }
+  .dv-phones { --pw: clamp(150px, 40vw, 220px); height: calc(var(--pw) * 2.2 + 48px); margin-inline: calc(var(--gut) * -1); }
+  .phone { width: var(--pw); }
+  .phone.scholar { --x: -58%; } .phone.compare { --x: 58%; }
+}
+@media (max-width: 420px) { .dv-feats li { grid-template-columns: 1fr; gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { .js .dv-phones .phone { opacity: 1; --rise: 0px; transition: none; } }
+
+/* ---------- Follow ---------- */
+.follow { border-top: 1px solid var(--line); padding: clamp(88px, 14vh, 140px) var(--gut) clamp(60px, 10vh, 100px); display: grid; justify-items: center; text-align: center; gap: 30px; }
+.follow .handle { font-family: var(--f-display); font-weight: 800; font-size: clamp(38px, 8.4vw, 128px); letter-spacing: -0.05em; line-height: 1; text-decoration: none; overflow-wrap: anywhere; position: relative; }
+.follow .handle::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.06em; height: .06em; background: var(--faith); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
+.follow .handle:hover::after { transform: scaleX(1); }
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; list-style: none; }
+.socials a { text-decoration: none; color: var(--stone); }
+.socials a:hover { color: var(--navy); }
+
+footer { padding: 28px var(--gut) calc(40px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 14px; color: var(--stone); text-align: center; }
+footer .pm { height: 34px; width: auto; color: var(--navy); }
+footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--navy); margin-right: -.34em; }
+
+@media (max-width: 520px) {
+  .top ul { gap: 16px; } .top ul li:nth-child(3) { display: none; }
+  .msgs-head { flex-direction: column; align-items: start; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pm" viewBox="0 0 1927 771"><path fill="currentColor" fill-rule="evenodd" d="M83.5,748.6C79.5,743.4 78.8,739.6 80.5,732.6C84.4,715.8 99.3,677.6 128.8,609.0C139.5,583.9 150.4,552.3 166.4,499.5C172.4,479.6 172.4,480.2 164.8,480.1C153.4,479.9 109.2,469.4 57.6,454.8C29.4,446.8 28.5,446.5 24.3,442.5C21.9,440.2 20.0,437.6 20.0,436.6C20.0,433.9 24.3,430.3 29.1,428.9C31.5,428.2 34.2,427.1 35.0,426.4C39.5,422.7 63.0,419.4 77.5,420.5C96.6,421.9 123.4,425.7 163.3,432.6C174.7,434.6 184.3,436.0 184.6,435.7C185.2,435.2 188.7,422.3 202.4,371.0C228.6,272.4 244.9,202.2 243.8,192.0L243.5,189.0L235.5,195.2C220.0,207.1 191.4,231.6 140.6,276.4C126.4,288.9 112.2,300.8 109.2,302.7C97.3,310.4 83.9,314.4 65.3,316.1C54.9,317.1 53.7,317.0 51.9,315.4C50.9,314.5 50.0,312.8 50.0,311.8C50.0,305.7 56.1,303.0 69.4,303.0C80.1,303.0 83.9,301.8 94.8,294.7C112.8,283.0 137.5,261.1 180.8,218.6C200.7,199.1 216.4,184.5 223.0,179.6C259.7,152.0 273.7,161.1 270.2,210.5C268.3,236.5 263.0,265.9 251.9,311.9C249.2,323.2 247.1,332.8 247.3,333.3C247.4,333.8 248.6,331.5 249.9,328.3C273.3,271.2 311.8,186.3 330.2,151.0C354.0,105.4 365.9,88.7 390.1,66.4C417.2,41.5 447.1,26.1 477.5,21.4C493.3,19.0 512.3,19.8 524.5,23.4C536.0,26.9 552.3,35.3 563.6,43.8C581.1,56.9 607.3,85.6 617.5,103.0C633.6,130.4 643.7,159.8 647.6,190.2C650.0,209.3 649.1,236.8 645.6,253.8C636.8,295.3 616.8,330.3 581.5,365.5C562.5,384.5 540.8,401.6 519.5,414.5C477.9,439.5 425.9,458.4 368.0,469.5C360.0,471.1 353.2,472.6 352.8,473.0C351.6,474.0 459.3,487.6 534.0,495.9C583.4,501.5 610.4,503.8 636.5,505.0C648.6,505.5 661.1,506.2 664.2,506.6C668.6,507.0 670.1,506.9 670.4,505.8C675.3,488.2 692.7,453.3 719.1,407.8C725.1,397.5 772.5,308.8 824.6,210.8C876.6,112.7 919.8,31.5 920.6,30.3C923.3,26.1 930.0,28.6 930.0,33.7C930.0,34.8 923.1,49.8 914.6,67.1C880.0,137.7 830.7,245.1 772.9,376.0C760.8,403.2 751.1,425.8 751.2,426.2C751.4,426.6 756.2,420.5 762.0,412.7C857.7,282.7 960.2,152.2 986.2,127.4C1004.4,110.0 1024.4,97.4 1040.0,93.4C1052.3,90.3 1064.7,93.4 1071.7,101.3C1075.2,105.3 1078.0,115.8 1078.0,124.9C1078.0,136.1 1073.0,163.0 1063.4,203.8C1050.8,257.6 1041.4,308.3 1027.5,399.0C1024.4,419.0 1021.2,437.9 1020.4,440.9C1017.8,451.0 1018.0,451.0 1031.8,439.4C1070.2,406.9 1085.2,392.1 1118.1,354.5C1180.9,282.5 1227.3,223.5 1255.0,180.2C1291.0,123.9 1309.8,99.0 1329.2,81.8C1347.1,66.1 1361.3,59.8 1374.8,61.5C1385.8,62.9 1390.9,71.9 1388.1,85.2C1386.6,92.5 1367.0,152.5 1329.3,264.5C1299.2,354.2 1286.4,394.6 1274.6,438.2C1262.4,482.9 1258.9,501.3 1254.3,545.5C1250.8,579.9 1250.3,615.2 1253.4,629.0C1256.9,645.4 1263.3,657.1 1272.1,663.6C1289.5,676.3 1377.0,698.5 1449.5,708.5C1482.3,713.0 1516.0,716.7 1534.0,717.8C1551.5,718.9 1886.7,718.6 1896.1,717.5C1902.1,716.8 1903.0,717.0 1904.8,718.8C1907.5,721.5 1908.6,725.8 1907.3,727.9C1905.7,730.4 1900.3,733.2 1894.1,734.7C1888.5,736.0 1876.3,736.7 1805.5,739.4C1723.6,742.6 1689.7,743.2 1624.3,742.7C1548.4,742.1 1514.1,740.5 1454.0,734.9C1396.8,729.6 1333.5,720.6 1306.5,713.8C1256.0,701.3 1230.6,686.2 1217.7,661.2C1210.1,646.6 1208.5,638.8 1208.6,616.5C1208.6,595.6 1209.8,584.9 1215.5,556.5C1228.0,494.5 1257.9,395.0 1300.8,273.5C1307.4,254.8 1320.7,215.0 1330.5,185.0C1340.2,155.0 1348.5,130.1 1348.8,129.5C1350.0,127.3 1346.9,131.0 1337.5,143.5C1300.2,192.8 1234.2,270.6 1146.9,368.5C1098.4,422.9 1068.2,450.1 1039.4,465.2C1023.5,473.6 1004.2,477.8 994.2,475.1C986.1,472.9 980.4,465.8 978.1,455.2C972.1,426.7 987.3,338.4 1026.1,177.6C1030.5,159.4 1033.9,144.3 1033.8,143.9C1033.2,142.5 976.3,211.0 933.5,264.5C900.0,306.5 882.7,328.8 846.8,376.3C817.7,414.9 813.3,420.4 796.5,440.5C780.4,459.8 769.0,472.3 749.7,491.7C739.8,501.8 731.8,510.2 732.1,510.3C732.5,510.7 783.0,513.1 830.0,515.1C844.0,515.7 874.4,516.4 897.5,516.8L939.5,517.5L944.0,520.0C946.4,521.4 949.1,523.7 950.0,525.2C951.3,527.7 951.3,528.3 950.0,530.8C948.1,534.1 941.0,537.8 933.9,539.0C925.3,540.5 769.6,542.3 710.5,541.6C598.5,540.3 512.9,535.0 421.5,523.4C365.7,516.4 293.8,504.4 248.2,494.4C236.5,491.8 226.8,489.9 226.6,490.1C226.2,490.5 195.5,560.0 172.5,612.5C160.1,640.7 131.0,708.4 121.6,730.5C118.5,738.1 115.6,743.2 112.4,746.8L107.8,752.0L97.0,752.0L86.1,752.0L83.5,748.6Z M295.5,440.9C375.5,435.7 449.3,413.8 509.7,377.3C526.7,367.0 531.7,363.0 549.4,345.6C573.7,321.5 579.1,313.8 596.1,279.3C602.9,265.3 610.0,245.0 613.0,230.5C619.9,196.6 617.3,160.4 606.1,136.5C598.4,120.0 589.3,109.1 570.2,93.7C547.5,75.4 530.1,65.3 513.5,60.9C502.3,57.9 486.7,57.9 474.5,60.9C451.9,66.4 424.6,84.3 411.1,102.5C386.1,136.2 342.5,224.4 292.6,341.8C289.5,349.1 278.3,374.3 267.9,397.8C257.4,421.3 248.6,441.1 248.3,441.8C247.7,443.2 264.8,442.9 295.5,440.9Z"/></symbol></defs></svg>
+
+<header class="top">
+  <a href="index.html" aria-label="Papa Mabotja, start"><svg class="pm" viewBox="0 0 1927 771" aria-hidden="true"><use href="#pm"/></svg></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#messages">Messages</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#follow">Follow</a></li>
+  </ul></nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Papa Mabotja">
+    <div class="ph"><img style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAGKADAAQAAAABAAAADgAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgADgAYAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAv/aAAwDAQACEQMRAD8A811i9Tyhbxl/MB+Yk9h0xXV6TdyvYIqJvCxgM3Yd+T+FUL+2g1KzZ2ULJGu4N+GcVN4fu5IVjtogCdrMQ33WCjoaiXuLQuP7x6nFarI739ySTjzm/may66a6tYknuVl+YuvmA46E/Nx+dYv2eL+8fy/+vVXJSP/Z);" class="hero-img" data-lq="hero-crop" src="assets/hero-crop.webp" srcset="assets/hero-crop-800.webp 800w, assets/hero-crop.webp 1300w" sizes="100vw" alt="Papa speaking with a microphone at an evening gathering" fetchpriority="high"></div>
+    <div class="hero-in">
+      <p class="name rv">Papa Mabotja</p>
+      <blockquote data-reveal>
+        <span class="mask" style="--d:1"><span>Here am I;</span></span>
+        <span class="mask" style="--d:2"><span>send me<span class="dot">.</span></span></span>
+      </blockquote>
+      <cite class="mono-lbl rv" style="--d:4">Isaiah 6:8 · KJV</cite>
+    </div>
+  </section>
+<script>/* hero words don't wait for flow.js; a prerendered page waits until it's actually shown */
+(function(){function go(){requestAnimationFrame(function(){document.querySelectorAll('.hero .rv,.hero [data-reveal]').forEach(function(e){e.classList.add('in')})})}document.prerendering?document.addEventListener('prerenderingchange',go,{once:true}):go()})()</script>
+
+  <section class="stmt" aria-label="Sin and freedom">
+    <p class="rv">Sin feels like freedom until you try to stop. Then you see <em>the prison</em> you're in.</p>
+    <small class="mono-lbl rv" style="--d:1">John 8:34 · “Whosoever committeth sin is the servant of sin.”</small>
+  </section>
+
+  <section class="msgs" id="messages" aria-labelledby="msgs-h">
+    <div class="msgs-head">
+      <h2 id="msgs-h" class="rv">Messages<span class="dot">.</span></h2>
+      <a class="mono-lbl rv" style="--d:1" href="https://www.instagram.com/papamabotja/">All on Instagram →</a>
+    </div>
+    <div class="reel-row" tabindex="0" aria-label="Short messages, scroll sideways">
+      <a class="reel rv" href="https://www.instagram.com/papamabotja/">
+        <div class="frame"><img style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAADaADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAANAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8Al0VtAlVH08RI7fwnG/368131qFVMEivM5bHTtFuZLeJldFTcr8EsSOo/GsaK2uGXLara595H/wDiapT6ESpdbn//0FsfsXmy2rKGlt3JXPZGORSS6PpuoN5oHlMCQdgAz+lUrP8A5D97/wBc1/nW1ZdH/wB6umKRhUk73P/Z);" data-lq="faith01-thumb" src="assets/faith01-thumb.webp" width="720" height="1280" decoding="async" alt="Papa speaking to camera in his car" loading="lazy"></div>
+        <div class="cap"><b>When God is silent</b><span>2:22 · Matthew 14</span></div>
+      </a>
+      <div class="reel soon rv" style="--d:1">
+        <div class="frame"><img style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAADaADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAANAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8Ax2kSYebdh5HzkEHHTqK1Gv7LAKSRICM4HX8aozzhCba9TeUHylTg8/oazLIReViQ8jinCNtEhzd9bn//0Mq+u5jrK7G2wOAVUDsBmuQe8mJJQ8kkn8a6W6/4/rf/AK5/+y1yKdTWhmj/2Q==);" data-lq="thumb-s2-study" src="assets/thumb-s2-study.webp" width="720" height="1280" decoding="async" alt="Papa preaching with a microphone, reading from his phone" loading="lazy"></div>
+        <div class="cap"><b>Study it for yourself</b><span>Coming soon</span></div>
+      </div>
+      <div class="reel soon rv" style="--d:2">
+        <div class="frame"><img style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAADaADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAANAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A5/7NE8L+aWTqUYHHI7V2EHibTFgRVSVsKBwB/jXNXdk8KF1LMVHMfB5P0rJsI7kIymJ8g/3TUcqZfOf/0NTXbyK1tCShcFWJCYB4xxnFcDaXMkFjF5WRvLscnnrgfyrsfEP/AB5n/df+Yrh0/wCPK3/3T/6Eayw7bgrl1UlJ2P/Z);" data-lq="thumb-s5-prayer" src="assets/thumb-s5-prayer.webp" width="720" height="1280" decoding="async" alt="Papa preaching at the pulpit in a patterned suit" loading="lazy"></div>
+        <div class="cap"><b>A prayerless life</b><span>Coming soon</span></div>
+      </div>
+      <div class="reel soon rv" style="--d:3">
+        <div class="frame"><img style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAADaADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAANAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8Arm/u7JY4tRDs75IPUDBxk1z13qV5Owdn24JGEyBW3qznVNSgisxkhOckDIz61j6xax6dcLHKyx7hkKxOfTsDWFOhC/O1qbzrStyp6H//0Ktj4dutLuoZtxkKjDN2/I1X8SNaPe/6VFNIRnBjxjGfevQJ+i/WuE13/j9NYRb5/kaP4Pmf/9k=);" data-lq="thumb-s3-monday" src="assets/thumb-s3-monday.webp" width="720" height="1280" decoding="async" alt="Papa preaching beside the band's drum kit" loading="lazy"></div>
+        <div class="cap"><b>Monday morning</b><span>Coming soon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Photos">
+    <figure class="ph"><img data-lq="hand-raised" src="assets/hand-raised.webp" srcset="assets/hand-raised-800.webp 800w, assets/hand-raised.webp 1200w" sizes="50vw" alt="Papa preaching at Lift Jesus Up Church, hand raised" loading="lazy" decoding="async" style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A5fw3qstozWcFt9oeU5GCRgDr0B4962Nd1FprAWlxbGB3IZRuDZUH730PasjwVdGDWNu8RiWJl3HBx0P58Va1qJtQ1q4/s2N5EQovAJOdvYdccU7y26D0sf/Qik07RytlHa6hCJrRWQ4UnfkYGCKsaFYPbXY1CWUMZSshBGMYUqO/vXD2H/H6n+8P516Pbfci/wCuY/rWVV2g7FQ1mrn/2Q==); --pos: 50% 22%"></figure>
+    <figure class="ph"><img data-lq="spirit-vs-flesh" src="assets/spirit-vs-flesh.webp" srcset="assets/spirit-vs-flesh-800.webp 800w, assets/spirit-vs-flesh.webp 1200w" sizes="50vw" alt="Papa teaching Spirit vs Flesh, John 3:6" loading="lazy" decoding="async" style="--lq:url(data:image/jpeg;base64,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); --pos: 50% 30%"></figure>
+  </section>
+
+  <section class="pull" aria-label="Romans 8:6">
+    <blockquote class="rv">For to be carnally minded is death; but to be spiritually minded is <em>life and peace</em>.</blockquote>
+    <cite class="mono-lbl rv" style="--d:1">Romans 8:6 · KJV</cite>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="photo rv"><img style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A6/V9OPh3TJJNPlkkc4Obht4HIB9OxqW1d57SKWXAdlDNjgZI7U/UNRmmv1s1iMgI3MW+6FJxx6/Sud1rVGsJ2gkjyrr8mMgEeh98+nY1HP1Kasj/0Ou05dVDs2peURjC+WSTnvnIFY/iuKKTT2uH5KKCO3f/AOvXVjpXJ+Kf+QLL/uj/ANCFTZLQZ//Z);" data-lq="teaching-white" src="assets/teaching-white.webp" srcset="assets/teaching-white-800.webp 800w, assets/teaching-white.webp 1200w" sizes="(max-width: 760px) 420px, 40vw" decoding="async" alt="Papa Mabotja teaching, dressed in white" loading="lazy"></div>
+    <div class="about-copy">
+      <h2 id="about-h" class="rv">Papa<span class="dot">.</span></h2>
+      <p class="rv" style="--d:1">A follower of Jesus, a husband and a father. The Bible is the foundation of my faith, and I share what it says, plainly, wherever people are.</p>
+      <p class="rv" style="--d:2">I don't want you to take my word for it. I want you to open the Bible and learn it for yourself.</p>
+    </div>
+  </section>
+
+  <section class="davar" id="davar" aria-labelledby="davar-h">
+    <div class="dv-copy">
+      <div class="dv-brand rv"><img src="assets/davar-icon.webp" width="48" height="48" alt=""><span class="dv-kick">Study it for yourself</span></div>
+      <h2 id="davar-h" class="rv" style="--d:1">Davar <span class="heb" lang="he">דָּבָר</span></h2>
+      <p class="dv-gloss rv" style="--d:1">Hebrew for “word”.</p>
+      <p class="dv-lede rv" style="--d:2">The Bible study app I build. Read the Word, ask it your questions, and go deeper on your own, any time.</p>
+      <ul class="dv-feats rv" style="--d:3">
+        <li><b>Read</b><span>Many translations, with your highlights and notes</span></li>
+        <li><b>Ask the Scholar</b><span>Questions on the passage you're in</span></li>
+        <li><b>Compare</b><span>One verse across translations</span></li>
+      </ul>
+      <div class="dv-cta rv" style="--d:4">
+        <a class="dv-btn" href="https://play.google.com/store/apps/details?id=com.adakindigital.davar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.6-9.7zm10.8 8.5 2.8-2.8L6.9 1.6zm0 2.4L6.9 22.4l11.3-6.4zm4.1-4.5-2.9 3.3 2.9 3.3 1.9-1.1c1-.6 1-1.8 0-2.4z"/></svg> Get it free on Google Play <i>→</i></a>
+        <a class="dv-link" href="https://davarapp.co.za">davarapp.co.za</a>
+      </div>
+    </div>
+    <div class="dv-phones" data-reveal aria-label="Screens from the Davar app">
+      <figure class="phone scholar" data-parallax=".10"><img style="--lq:url(data:image/jpeg;base64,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);" data-lq="davar-scholar" src="assets/davar-scholar.webp" width="640" height="1407" loading="lazy" decoding="async" alt="Davar's Scholar screen, with past conversations across the Bible"></figure>
+      <figure class="phone compare" data-parallax=".16"><img style="--lq:url(data:image/jpeg;base64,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);" data-lq="davar-compare" src="assets/davar-compare.webp" width="640" height="1407" loading="lazy" decoding="async" alt="Davar comparing John 3:16 across five translations"></figure>
+      <figure class="phone reader" data-parallax=".04"><img style="--lq:url(data:image/jpeg;base64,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);" data-lq="davar-reader" src="assets/davar-reader.webp" width="640" height="1407" loading="lazy" decoding="async" alt="Davar's reader open at John 1, with highlighted verses"></figure>
+    </div>
+  </section>
+
+  <section class="follow" id="follow" aria-labelledby="follow-h">
+    <h2 id="follow-h" class="mono-lbl rv" style="color:var(--stone)">Walk with me</h2>
+    <a class="handle rv" style="--d:1" href="https://www.instagram.com/papamabotja/">@papamabotja</a>
+    <ul class="socials mono-lbl rv" style="--d:2">
+      <li><a href="https://www.instagram.com/papamabotja/">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@papamabotja">TikTok</a></li>
+      <li><a href="https://www.youtube.com/@papamabotja">YouTube</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <svg class="pm" viewBox="0 0 1927 771" aria-hidden="true"><use href="#pm"/></svg>
+  <span class="nm">Papa Mabotja</span>
+  <small><a href="index.html" style="text-decoration:none">Back to the start</a> · © 2026</small>
+</footer>
+
+</body>
+</html>
