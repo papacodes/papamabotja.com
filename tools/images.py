@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Image prep for papamabotja.com (2026-11-27). Run from site-faith/: python3 tools/images.py
+"""Image prep for papamabotja.com (2026-11-27). Run from the repo root: python3 tools/images.py
 
 For every <img data-lq="name"> in the pages:
   1. makes assets/name.webp (max 1920 wide) and assets/name-800.webp when the source is wider than 900,
@@ -11,7 +11,7 @@ import base64, re, subprocess, tempfile, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 A = ROOT / "assets"
-PAGES = ["index.html", "faith.html", "tech.html"]
+PAGES = ["index.html"]
 
 def width(p):
     out = subprocess.run(["sips", "-g", "pixelWidth", str(p)], capture_output=True, text=True).stdout
