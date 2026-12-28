@@ -100,7 +100,7 @@
     });
   });
 
-  /* ---------- [data-turn]: sin to life. Bars fall, hold, then part ---------- */
+  /* ---------- [data-turn]: sin to the cross. Bars fall, hold, then part ---------- */
   const turn = document.querySelector('[data-turn]');
   if (turn && on && !reduce && CSS.supports('position', 'sticky')) {
     turn.classList.add('turn-live');
