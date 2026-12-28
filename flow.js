@@ -121,8 +121,9 @@
       const open = part(p, .52, .78);
       bars.forEach((b, i) => {
         const late = ((i * 7) % n) / n * .12; // they don't fall in a neat row
-        const side = i < n / 2 ? -1 : 1;
-        b.style.transform = `translate3d(${(side * open * innerWidth * .62).toFixed(1)}px, ${(-105 * (1 - part(p, .12 + late, .3 + late))).toFixed(2)}%, 0)`;
+        const x = (i + .5) / n, away = i < n / 2 ? -x - .08 : 1 - x + .04; // just past its own edge, no further
+        b.style.visibility = open === 1 ? 'hidden' : 'visible';
+        b.style.transform = `translate3d(${(away * open * innerWidth).toFixed(1)}px, ${(-105 * (1 - part(p, .12 + late, .3 + late))).toFixed(2)}%, 0)`;
       });
       cell.style.opacity = 1 - part(p, .48, .62);
       free.style.opacity = part(p, .55, .7);

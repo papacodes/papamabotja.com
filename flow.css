@@ -50,10 +50,10 @@ img[data-lq] {
 
 /* ---------- [data-turn]: bars close over the first section, then part to show the second ---------- */
 .turn-live { height: 320vh; }
-.turn-live .turn-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--ink); }
+.turn-live .turn-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; background: var(--ink); }
 .turn-live .turn-stage > section { position: absolute; inset: 0; align-content: center; padding-block: 0; }
 .turn-live .cell { z-index: 1; background: var(--cream); }
 .turn-live .free { z-index: 2; background: radial-gradient(60% 60% at 50% 50%, rgba(47,91,255,.22), transparent 75%); }
-.turn-bars { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.turn-bars { position: absolute; inset: 0; overflow: hidden; overflow: clip; z-index: 3; pointer-events: none; }
 .turn-bars i { position: absolute; top: 0; bottom: 0; width: clamp(12px, 1.5vw, 22px); margin-left: calc(clamp(12px, 1.5vw, 22px) / -2);
   background: linear-gradient(to right, #05070B, #263349 45%, #0A0E15); box-shadow: 14px 0 26px rgba(8,11,17,.28); transform: translateY(-105%); will-change: transform; }

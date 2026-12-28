@@ -57,6 +57,8 @@ d.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'){i.cl
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+/* clip, not hidden: a hidden box can still be dragged sideways on some phones, a clipped one can't (and sticky keeps working) */
+@supports (overflow: clip) { html, body { overflow-x: clip !important; } }
 body { background: var(--cream); color: var(--navy); font-family: var(--f-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -111,7 +113,7 @@ a { color: inherit; }
 .msgs h2, .about h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(40px, 6vw, 84px); line-height: .95; letter-spacing: -0.045em; }
 .msgs-head a { text-decoration: none; color: var(--stone); white-space: nowrap; }
 .msgs-head a:hover { color: var(--navy); }
-.reel-row { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(210px, 23vw, 300px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gut) 8px; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+.reel-row { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(210px, 23vw, 300px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 0 var(--gut) 8px; scroll-padding-inline: var(--gut); scrollbar-width: none; }
 .reel-row::-webkit-scrollbar { display: none; }
 .reel { scroll-snap-align: start; text-decoration: none; color: #fff; display: block; position: relative; }
 .reel .frame { aspect-ratio: 9 / 16; position: relative; overflow: hidden; background: #121925; }
@@ -164,7 +166,7 @@ a { color: inherit; }
 .davar {
   --dv-bg: #050508; --dv-fg: #E5E1E7; --dv-muted: #8E8E98; --dv-amber: #F59E0B; --dv-line: rgba(255,255,255,.10);
   --dv-title: "Playfair Display", Georgia, serif; --dv-read: "Literata", Georgia, serif; --dv-ui: "Plus Jakarta Sans", system-ui, sans-serif;
-  position: relative; isolation: isolate; overflow: hidden; background: var(--dv-bg); color: var(--dv-fg);
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--dv-bg); color: var(--dv-fg);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(40px, 6vw, 96px);
   padding: clamp(96px, 15vh, 160px) var(--gut);
 }
