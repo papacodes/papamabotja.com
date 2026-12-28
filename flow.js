@@ -9,6 +9,14 @@
   const on = root.classList.contains('js'); // false if the safety timeout already gave up on us
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Run now, then at most once a frame while scrolling or resizing */
+  const onScroll = fn => {
+    let q = 0;
+    const run = () => { q = 0; fn(); }, ask = () => { q = q || requestAnimationFrame(run); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask, { passive: true });
+    fn();
+  };
+
   /* ---------- Progress line: tracks the photos you can actually see ---------- */
   const bar = document.createElement('div');
   bar.className = 'loadbar';
@@ -72,6 +80,76 @@
   };
   // A prerendered page (hover on the front door) waits until it's actually shown, so you still see it arrive
   if (document.prerendering) document.addEventListener('prerenderingchange', start, { once: true }); else start();
+
+  /* ---------- [data-words]: scripture that lights up word by word as it rises ---------- */
+  if (on && !reduce) document.querySelectorAll('[data-words]').forEach(el => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(n => {
+      const f = document.createDocumentFragment();
+      n.data.split(/(\s+)/).forEach(t => {
+        if (!t.trim()) { f.append(t); return; }
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = t; f.append(w);
+      });
+      n.replaceWith(f);
+    });
+    const words = [...el.querySelectorAll('.w')];
+    onScroll(() => {
+      const k = (innerHeight * .88 - el.getBoundingClientRect().top) / (innerHeight * .38);
+      words.forEach((w, i) => w.classList.toggle('lit', k * words.length > i + .5));
+    });
+  });
+
+  /* ---------- [data-turn]: sin to life. Bars fall, hold, then part ---------- */
+  const turn = document.querySelector('[data-turn]');
+  if (turn && on && !reduce && CSS.supports('position', 'sticky')) {
+    turn.classList.add('turn-live');
+    turn.querySelectorAll('.rv').forEach(el => el.classList.add('in', 'now'));
+    const [cell, free] = turn.querySelectorAll('section');
+    const box = document.createElement('div');
+    box.className = 'turn-bars'; box.setAttribute('aria-hidden', 'true');
+    const n = innerWidth < 700 ? 6 : 10;
+    const bars = Array.from({ length: n }, (_, i) => {
+      const b = document.createElement('i'); b.style.left = (i + .5) / n * 100 + '%'; box.append(b); return b;
+    });
+    turn.firstElementChild.append(box);
+    const part = (p, a, b) => { const x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
+    onScroll(() => {
+      const r = turn.getBoundingClientRect();
+      if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+      const p = -r.top / (r.height - innerHeight);
+      const open = part(p, .52, .78);
+      bars.forEach((b, i) => {
+        const late = ((i * 7) % n) / n * .12; // they don't fall in a neat row
+        const side = i < n / 2 ? -1 : 1;
+        b.style.transform = `translate3d(${(side * open * innerWidth * .62).toFixed(1)}px, ${(-105 * (1 - part(p, .12 + late, .3 + late))).toFixed(2)}%, 0)`;
+      });
+      cell.style.opacity = 1 - part(p, .48, .62);
+      free.style.opacity = part(p, .55, .7);
+      free.style.transform = `scale(${(.94 + .06 * part(p, .55, .78)).toFixed(4)})`;
+    });
+  }
+
+  /* ---------- [data-clip]: a few silent seconds of a posted message, once per visit into view ----------
+     Skipped on data saver, slow connections and reduced motion; those keep the still. */
+  const net = navigator.connection || {};
+  if (!reduce && !net.saveData && !/2g|3g/.test(net.effectiveType || '') && 'IntersectionObserver' in window) {
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      let v = e.target.querySelector('video');
+      if (!e.isIntersecting) { if (v) { v.pause(); v.classList.remove('on'); } return; }
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = true; v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+        v.src = e.target.dataset.clip;
+        v.addEventListener('playing', () => v.classList.add('on'));
+        v.addEventListener('ended', () => v.classList.remove('on'));
+        e.target.append(v);
+      }
+      v.currentTime = 0;
+      v.play().catch(() => {}); // autoplay refused (e.g. low power mode): the still stays
+    }), { threshold: .7 });
+    document.querySelectorAll('[data-clip]').forEach(f => vio.observe(f));
+  }
 
   /* ---------- Gentle parallax for [data-parallax] (only while on screen) ---------- */
   const px = [...document.querySelectorAll('[data-parallax]')];
