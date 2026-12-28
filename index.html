@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Papa Mabotja</title>
 <meta name="description" content="Papa Mabotja, a follower of Jesus. Short messages from the Word, and Davar, the Bible study app, free on Google Play.">
+<link rel="canonical" href="https://papamabotja.com/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://papamabotja.com/">
+<meta property="og:title" content="Papa Mabotja">
+<meta property="og:description" content="A follower of Jesus. Short messages from the Word, and Davar, the Bible study app.">
+<meta property="og:image" content="https://papamabotja.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Papa Mabotja speaking with a microphone at an evening gathering">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>/* boot (see flow.js): runs before anything downloads, so photos are tracked from their first byte */
@@ -74,6 +87,7 @@ a { color: inherit; }
 .stmt p { font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.035em; max-width: 19ch; text-wrap: balance; }
 .stmt p em { font-style: normal; color: var(--faith); }
 .stmt small { color: var(--stone); }
+.stmt .you { font-family: var(--f-body); font-weight: 400; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; letter-spacing: 0; max-width: 36ch; }
 
 /* ---------- Messages: a row of reels ---------- */
 .msgs { padding: 0 0 clamp(96px, 14vh, 150px); }
@@ -232,9 +246,10 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
 <script>/* hero words don't wait for flow.js; a prerendered page waits until it's actually shown */
 (function(){function go(){requestAnimationFrame(function(){document.querySelectorAll('.hero .rv,.hero [data-reveal]').forEach(function(e){e.classList.add('in')})})}document.prerendering?document.addEventListener('prerenderingchange',go,{once:true}):go()})()</script>
 
-  <section class="stmt" aria-label="Sin and freedom">
-    <p class="rv">Sin feels like freedom until you try to stop. Then you see <em>the prison</em> you're in.</p>
-    <small class="mono-lbl rv" style="--d:1">John 8:34 · “Whosoever committeth sin is the servant of sin.”</small>
+  <section class="stmt" aria-label="The love of Jesus Christ">
+    <p class="rv">While we were yet sinners, <em>Christ died for us</em>.</p>
+    <small class="mono-lbl rv" style="--d:1">Romans 5:8 · KJV</small>
+    <p class="you rv" style="--d:2">You may have turned Him away more than once. He still wants you, and He's still pursuing you.</p>
   </section>
 
   <section class="msgs" id="messages" aria-labelledby="msgs-h">
@@ -247,10 +262,10 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
         <div class="frame"><img style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAADaADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAANAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8Al0VtAlVH08RI7fwnG/368131qFVMEivM5bHTtFuZLeJldFTcr8EsSOo/GsaK2uGXLara595H/wDiapT6ESpdbn//0FsfsXmy2rKGlt3JXPZGORSS6PpuoN5oHlMCQdgAz+lUrP8A5D97/wBc1/nW1ZdH/wB6umKRhUk73P/Z);" data-lq="faith01-thumb" src="assets/faith01-thumb.webp" width="720" height="1280" decoding="async" alt="Papa speaking to camera in his car" loading="lazy"></div>
         <div class="cap"><b>When God is silent</b><span>2:22 · Matthew 14</span></div>
       </a>
-      <div class="reel soon rv" style="--d:1">
+      <a class="reel rv" style="--d:1" href="https://www.instagram.com/papamabotja/">
         <div class="frame"><img style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBARXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAADaADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/+IB2ElDQ19QUk9GSUxFAAEBAAAByAAAAAAEMAAAbW50clJHQiBYWVogB+AAAQABAAAAAAAAYWNzcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJZGVzYwAAAPAAAAAkclhZWgAAARQAAAAUZ1hZWgAAASgAAAAUYlhZWgAAATwAAAAUd3RwdAAAAVAAAAAUclRSQwAAAWQAAAAoZ1RSQwAAAWQAAAAoYlRSQwAAAWQAAAAoY3BydAAAAYwAAAA8bWx1YwAAAAAAAAABAAAADGVuVVMAAAAIAAAAHABzAFIARwBCWFlaIAAAAAAAAG+iAAA49QAAA5BYWVogAAAAAAAAYpkAALeFAAAY2lhZWiAAAAAAAAAkoAAAD4QAALbPWFlaIAAAAAAAAPbWAAEAAAAA0y1wYXJhAAAAAAAEAAAAAmZmAADypwAADVkAABPQAAAKWwAAAAAAAAAAbWx1YwAAAAAAAAABAAAADGVuVVMAAAAgAAAAHABHAG8AbwBnAGwAZQAgAEkAbgBjAC4AIAAyADAAMQA2/8AAEQgAGAANAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A8w0zTpNWvvssY568nA/Guim0YaZKba6jjyOQQM5FM060tDqUomXEEmSjKcYKnpn+6ar69YXDXYexZvLYZ+Zj1J7e1ZSUpvlRvaKjzM//0OFuWg0+KGaJ2DnHpjPX8qrarrT3s6MCqoqAKv8Ad9Rx71DrX+ph+g/lWBP9+quJH//Z);" data-lq="thumb-s8-selfie" src="assets/thumb-s8-selfie.webp" width="720" height="1280" decoding="async" alt="Papa speaking to camera in sunglasses and a leather jacket" loading="lazy"></div>
-        <div class="cap"><b>Study your Bible</b><span>Coming soon</span></div>
-      </div>
+        <div class="cap"><b>Study your Bible</b><span>Hosea 4:6</span></div>
+      </a>
       <div class="reel soon rv" style="--d:2">
         <div class="frame"><img style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAADaADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAANAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A5/7NE8L+aWTqUYHHI7V2EHibTFgRVSVsKBwB/jXNXdk8KF1LMVHMfB5P0rJsI7kIymJ8g/3TUcqZfOf/0NTXbyK1tCShcFWJCYB4xxnFcDaXMkFjF5WRvLscnnrgfyrsfEP/AB5n/df+Yrh0/wCPK3/3T/6Eayw7bgrl1UlJ2P/Z);" data-lq="thumb-s5-prayer" src="assets/thumb-s5-prayer.webp" width="720" height="1280" decoding="async" alt="Papa preaching at the pulpit in a patterned suit" loading="lazy"></div>
         <div class="cap"><b>A prayerless life</b><span>Coming soon</span></div>
@@ -265,6 +280,11 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
   <section class="band" aria-label="Photos">
     <figure class="ph"><img data-lq="hand-raised" src="assets/hand-raised.webp" srcset="assets/hand-raised-800.webp 800w, assets/hand-raised.webp 1200w" sizes="50vw" alt="Papa preaching at Lift Jesus Up Church, hand raised" loading="lazy" decoding="async" style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A5fw3qstozWcFt9oeU5GCRgDr0B4962Nd1FprAWlxbGB3IZRuDZUH730PasjwVdGDWNu8RiWJl3HBx0P58Va1qJtQ1q4/s2N5EQovAJOdvYdccU7y26D0sf/Qik07RytlHa6hCJrRWQ4UnfkYGCKsaFYPbXY1CWUMZSshBGMYUqO/vXD2H/H6n+8P516Pbfci/wCuY/rWVV2g7FQ1mrn/2Q==); --pos: 50% 22%"></figure>
     <figure class="ph"><img data-lq="spirit-vs-flesh" src="assets/spirit-vs-flesh.webp" srcset="assets/spirit-vs-flesh-800.webp 800w, assets/spirit-vs-flesh.webp 1200w" sizes="50vw" alt="Papa teaching Spirit vs Flesh, John 3:6" loading="lazy" decoding="async" style="--lq:url(data:image/jpeg;base64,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); --pos: 50% 30%"></figure>
+  </section>
+
+  <section class="stmt" aria-label="Sin and freedom">
+    <p class="rv">Sin feels like freedom until you try to stop. Then you see <em>the prison</em> you're in.</p>
+    <small class="mono-lbl rv" style="--d:1">John 8:34 · “Whosoever committeth sin is the servant of sin.”</small>
   </section>
 
   <section class="pull" aria-label="Romans 8:6">
@@ -286,7 +306,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
       <div class="dv-brand rv"><img src="assets/davar-icon.webp" width="48" height="48" alt=""><span class="dv-kick">Study it for yourself</span></div>
       <h2 id="davar-h" class="rv" style="--d:1">Davar <span class="heb" lang="he">דָּבָר</span></h2>
       <p class="dv-gloss rv" style="--d:1">Hebrew for “word”.</p>
-      <p class="dv-lede rv" style="--d:2">The Bible study app I build. Read the Word, ask it your questions, and go deeper on your own, any time.</p>
+      <p class="dv-lede rv" style="--d:2">The Bible study app I built. Read the Word, ask it your questions, and go deeper on your own, any time.</p>
       <ul class="dv-feats rv" style="--d:3">
         <li><b>Read</b><span>Many translations, with your highlights and notes</span></li>
         <li><b>Ask the Scholar</b><span>Questions on the passage you're in</span></li>
@@ -310,7 +330,6 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
     <ul class="socials mono-lbl rv" style="--d:2">
       <li><a href="https://www.instagram.com/papamabotja/">Instagram</a></li>
       <li><a href="https://www.tiktok.com/@papamabotja">TikTok</a></li>
-      <li><a href="https://www.youtube.com/@papamabotja">YouTube</a></li>
     </ul>
   </section>
 </main>
