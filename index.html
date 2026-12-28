@@ -54,6 +54,7 @@ d.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'){i.cl
   --f-verse: "Instrument Serif", Georgia, serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gut: clamp(16px, 5vw, 64px);
+  --gut-l: max(var(--gut), env(safe-area-inset-left, 0px)); --gut-r: max(var(--gut), env(safe-area-inset-right, 0px));
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -75,12 +76,16 @@ a { color: inherit; }
 .ph img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Nav ---------- */
-.top { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gut); color: #fff; }
+.top { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gut-r) 22px var(--gut-l); color: #fff; }
 .top .pm { height: 30px; width: auto; color: #fff; }
 .top ul { display: flex; gap: clamp(18px, 3vw, 36px); list-style: none; }
 .top ul a { text-decoration: none; font-family: var(--f-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .85; padding-block: 6px; position: relative; }
 .top ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--faith); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
 .top ul a:hover { opacity: 1; } .top ul a:hover::after { transform: scaleX(1); }
+.top ul { align-items: center; }
+.top ul a.nav-dv { opacity: 1; padding: 8px 15px; border-radius: 999px; background: #F59E0B; color: #1A1206; font-weight: 500; transition: box-shadow .45s var(--ease); }
+.top ul a.nav-dv::after { display: none; }
+.top ul a.nav-dv:hover { box-shadow: 0 0 0 5px rgba(245,158,11,.28); }
 
 /* ---------- Hero: one photo, one verse ---------- */
 .hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; isolation: isolate; }
@@ -90,7 +95,7 @@ a { color: inherit; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8,11,17,.82) 0%, rgba(8,11,17,.35) 45%, rgba(8,11,17,.15) 70%, rgba(8,11,17,.45) 100%); }
 @media (max-aspect-ratio: 1/1) { .hero::after { background: linear-gradient(to top, #080B11 20%, rgba(8,11,17,.86) 32%, rgba(8,11,17,.2) 56%, transparent 75%, rgba(8,11,17,.45) 100%); } }
 @media (min-aspect-ratio: 1/1) { .hero::after { background: linear-gradient(to right, rgba(8,11,17,.55), transparent 42%), linear-gradient(to top, rgba(8,11,17,.82) 0%, rgba(8,11,17,.35) 45%, rgba(8,11,17,.15) 70%, rgba(8,11,17,.45) 100%); } }
-.hero-in { padding: 0 var(--gut) clamp(40px, 8vh, 88px); display: grid; gap: 22px; }
+.hero-in { padding: 96px var(--gut-r) clamp(40px, 8vh, 88px) var(--gut-l); display: grid; gap: 22px; }
 .hero .name { font-family: var(--f-body); font-weight: 600; font-size: 13px; letter-spacing: .34em; text-transform: uppercase; }
 .hero blockquote { font-family: var(--f-verse); font-style: italic; font-size: clamp(60px, 8vw, 132px); line-height: .92; letter-spacing: -0.02em; }
 .hero cite { font-style: normal; display: flex; align-items: center; gap: 14px; color: rgba(255,255,255,.8); }
@@ -240,11 +245,53 @@ footer .pm { height: 34px; width: auto; color: var(--navy); }
 footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--navy); margin-right: -.34em; }
 
 @media (max-width: 520px) {
-  .top ul { gap: 16px; } .top ul .wide { display: none; }
+  .top ul { gap: 14px; } .top ul .wide { display: none; }
   .msgs-head { flex-direction: column; align-items: start; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* ADAKIN CREDIT BAND: one link, the whole band */
+.credit-band{display:block;position:relative;overflow:hidden;background:#0b0b0b;color:#e9e4de;text-decoration:none;isolation:isolate;border-top:1px solid rgba(255,255,255,.06)}
+.credit-band::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(600px 160px at var(--mx,70%) 120%,rgba(73,198,229,.28),transparent 70%),
+    linear-gradient(90deg,transparent,rgba(73,198,229,.07) 50%,transparent);
+  transition:opacity .4s;opacity:.7}
+.credit-band::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent,#49c6e5 30%,#2F5BFF 70%,transparent);
+  transform:scaleX(.2);transform-origin:var(--mx,70%) 50%;transition:transform .6s ease;opacity:.9}
+.credit-band:hover::before,.credit-band:focus-visible::before{opacity:1}
+.credit-band:hover::after,.credit-band:focus-visible::after{transform:scaleX(1)}
+.credit-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;padding-top:14px;padding-bottom:14px}
+.cb-brand{display:flex;align-items:center;gap:12px}
+.cb-brand svg{width:34px;height:auto;color:#49c6e5;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.credit-band:hover .cb-brand svg{transform:rotate(-8deg) scale(1.06)}
+.cb-name{font-weight:700;letter-spacing:.02em;font-size:15px;color:#fff}
+.cb-name small{display:block;font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8d8781}
+.cb-line{text-wrap:balance;font-size:14px;color:#b5aea7;text-align:center;flex:1}
+.cb-line b{color:#fff;font-weight:600}
+.cb-cta{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#fff;padding:10px 18px;border-radius:999px;border:1px solid rgba(73,198,229,.45);white-space:nowrap;transition:background .3s,border-color .3s,color .3s}
+.cb-cta i{font-style:normal;transition:transform .3s}
+.credit-band:hover .cb-cta{background:#49c6e5;border-color:#49c6e5;color:#0b0b0b}
+.credit-band:hover .cb-cta i{transform:translateX(4px)}
+@media (max-width:760px){
+  .credit-band .wrap{flex-direction:column;text-align:center;gap:10px;padding-top:18px;padding-bottom:20px}
+  .cb-line{font-size:13px}
+}
+.credit-band .wrap { padding-left: var(--gut-l); padding-right: var(--gut-r); }
+
+@media (max-width: 374px) { .top ul { gap: 10px; } .top ul a { font-size: 11px; letter-spacing: .08em; } .top ul a.nav-dv { padding: 7px 12px; } }
+
+/* ---------- Phone on its side: very little height, so the hero clears the logo and the words get smaller ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-in { padding-top: 84px; padding-bottom: 28px; gap: 12px; }
+  .hero blockquote { font-size: clamp(44px, 17vh, 72px); }
+  .hero .ph img { --pos: 60% 22%; }
+  .turn .stmt p { font-size: clamp(26px, 9vh, 36px); max-width: 26ch; }
+  .turn .pull blockquote { font-size: clamp(28px, 10vh, 42px); max-width: 26ch; }
+  .turn .pull { gap: 18px; }
 }
 </style>
 </head>
@@ -257,7 +304,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
   <nav aria-label="Main"><ul>
     <li><a href="#messages">Messages</a></li>
     <li class="wide"><a href="#about">About</a></li>
-    <li><a href="#davar">Davar</a></li>
+    <li><a class="nav-dv" href="#davar">Davar</a></li>
     <li><a href="#follow">Follow</a></li>
   </ul></nav>
 </header>
@@ -376,8 +423,19 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
 <footer>
   <svg class="pm" viewBox="0 0 1927 771" aria-hidden="true"><use href="#pm"/></svg>
   <span class="nm">Papa Mabotja</span>
-  <small><a href="#top" style="text-decoration:none">Back to top</a> · © 2026</small>
+  <small><a href="#top" style="text-decoration:none">Back to top</a> · © <span data-year>2027</span></small>
 </footer>
+
+<a class="credit-band" href="https://adakindigital.com/?utm_source=papamabotja.com&amp;utm_medium=footer_band&amp;utm_campaign=client_showcase" target="_blank" rel="noopener" aria-label="Website by Adakin Digital. Visit adakindigital.com">
+  <span class="wrap">
+    <span class="cb-brand">
+      <svg viewBox="0 0 1022 703" fill="currentColor" aria-hidden="true" focusable="false"><path d="M610.487,167.335c17.698,-17.74 28.644,-42.219 28.644,-69.258c0,-54.167 -43.908,-98.077 -98.073,-98.077c-34.244,0 -64.35,17.575 -81.892,44.171c-4.656,4.671 -395.075,485.867 -398.721,491.394c-17.698,17.742 -28.646,42.221 -28.646,69.26c0,54.165 43.91,98.075 98.075,98.075c34.242,0 64.348,-17.575 81.89,-44.169c4.658,-4.671 395.077,-485.867 398.723,-491.396Z"/><path d="M836.4,395.66c17.74,-17.748 28.715,-42.263 28.715,-69.34c0,-54.165 -43.908,-98.075 -98.075,-98.075c-34.258,0 -64.375,17.592 -81.913,44.208c-4.7,4.7 -209.756,257.46 -213.427,263.031c-17.744,17.748 -28.717,42.263 -28.717,69.34c0,54.165 43.91,98.075 98.075,98.075c34.256,0 64.373,-17.592 81.91,-44.208c4.7,-4.7 209.758,-257.46 213.431,-263.031Z"/><path d="M1021.148,593.91c0,54.165 -43.908,98.073 -98.075,98.073c-54.165,0 -98.073,-43.908 -98.073,-98.073c0,-54.167 43.908,-98.075 98.073,-98.075c54.167,0 98.075,43.908 98.075,98.075Z"/><path d="M196.148,141.827c0,54.165 -43.908,98.073 -98.075,98.073c-54.165,0 -98.073,-43.908 -98.073,-98.073c0,-54.167 43.908,-98.075 98.073,-98.075c54.167,0 98.075,43.908 98.075,98.075Z"/></svg>
+      <span class="cb-name"><small>Website by</small>Adakin Digital</span>
+    </span>
+    <span class="cb-line">Designed and built around <b>one person</b>. Want a site of your own?</span>
+    <span class="cb-cta">See our work <i aria-hidden="true">→</i></span>
+  </span>
+</a>
 
 </body>
 </html>

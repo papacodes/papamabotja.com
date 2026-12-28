@@ -172,6 +172,11 @@
     frame();
   }
 
+  /* ---------- Footer: the year keeps itself current; the Adakin band's glow follows the pointer ---------- */
+  document.querySelectorAll('[data-year]').forEach(y => { y.textContent = Math.max(+y.textContent, new Date().getFullYear()); });
+  const band = document.querySelector('.credit-band');
+  if (band) band.addEventListener('pointermove', e => { const r = band.getBoundingClientRect(); band.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); });
+
   /* ---------- Prefetch the page behind a link the moment you show intent ---------- */
   const fetched = new Set();
   const prefetch = a => {
