@@ -158,14 +158,16 @@
     document.querySelectorAll('[data-clip]').forEach(f => vio.observe(f));
   }
 
-  /* ---------- [data-scrub="from to"]: --t goes 0 to 1 as the element's middle passes those heights on screen (0 top, 1 bottom) ---------- */
+  /* ---------- [data-scrub]: ties --t to the scroll ----------
+     "from to": eases 0 to 1 as the element's middle passes those heights on screen (0 top, 1 bottom), then holds.
+     "through": 1 to 0 at a steady pace from the moment it enters the screen until it has left. Never holds. */
   if (on && !reduce) document.querySelectorAll('[data-scrub]').forEach(el => {
-    const [from, to] = el.dataset.scrub.split(' ').map(Number);
+    const through = el.dataset.scrub === 'through', [from, to] = el.dataset.scrub.split(' ').map(Number);
     let last = -1;
     onScroll(() => {
-      const r = el.getBoundingClientRect();
-      const x = Math.min(1, Math.max(0, (from - (r.top + r.height / 2) / innerHeight) / (from - to)));
-      const t = +(x * x * (3 - 2 * x)).toFixed(4);
+      const r = el.getBoundingClientRect(), clamp = v => Math.min(1, Math.max(0, v));
+      const x = clamp(through ? r.bottom / (innerHeight + r.height) : (from - (r.top + r.height / 2) / innerHeight) / (from - to));
+      const t = +(through ? x : x * x * (3 - 2 * x)).toFixed(4);
       if (t !== last) el.style.setProperty('--t', last = t);
     });
   });

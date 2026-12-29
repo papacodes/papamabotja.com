@@ -52,6 +52,10 @@ img[data-lq] {
 .turn-live { position: relative; height: 320vh; overflow: clip; background: var(--cream); }
 /* The words are pinned; the colour (.turn) and the bars run the full length and scroll. Phones cut pinned things off at the
    address bar and leave a gap when it shrinks, so nothing that has to reach the screen's edge may be pinned. */
+/* The pinned words sit mid-screen, so this section brings its own empty space on top. Drop the padding of the section before it
+   and pull this one up under it, or the two gaps add up. That text has scrolled away before the first bar falls. */
+section:has(+ .turn-live) { position: relative; z-index: 1; padding-bottom: 0; }
+@media (min-height: 501px) { .turn-live { margin-top: -17vh; } }
 .turn-live .turn-stage { position: sticky; top: 0; height: 100vh; height: 100lvh; }
 .turn-live .turn-stage > section { position: absolute; inset: 0; align-content: center; padding-block: 0; }
 .turn-live .cell { z-index: 1; }
