@@ -112,20 +112,26 @@
     const bars = Array.from({ length: n }, (_, i) => {
       const b = document.createElement('i'); b.style.left = (i + .5) / n * 100 + '%'; box.append(b); return b;
     });
-    turn.firstElementChild.append(box);
+    const stage = turn.firstElementChild;
+    turn.append(box);
     const part = (p, a, b) => { const x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
     onScroll(() => {
       const r = turn.getBoundingClientRect();
       if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
-      const p = -r.top / (r.height - innerHeight);
-      const open = part(p, .52, .78);
+      const p = -r.top / (r.height - stage.offsetHeight); // not innerHeight: it jumps when Safari's address bar shrinks
+      const open = part(p, .52, .78), reach = innerHeight + 160; // past the bottom, address bar and all
       bars.forEach((b, i) => {
         const late = ((i * 7) % n) / n * .12; // they don't fall in a neat row
         const x = (i + .5) / n, away = i < n / 2 ? -x - .08 : 1 - x + .04; // just past its own edge, no further
         b.style.visibility = open === 1 ? 'hidden' : 'visible';
-        b.style.transform = `translate3d(${(away * open * innerWidth).toFixed(1)}px, ${(-105 * (1 - part(p, .12 + late, .3 + late))).toFixed(2)}%, 0)`;
+        const fall = part(p, .12 + late, .3 + late);
+        // each bar is as long as the whole section: slide its tip to where it should be on screen, then leave it fully down
+        const y = fall === 0 ? -r.height - 40 : fall === 1 ? 0 : Math.min(0, -r.height - r.top + fall * reach);
+        b.style.transform = `translate3d(${(away * open * innerWidth).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       });
-      cell.style.opacity = 1 - part(p, .48, .62);
+      const dark = part(p, .48, .62);
+      turn.style.backgroundColor = `rgb(${[[242, 14], [236, 19], [225, 28]].map(([a, b]) => Math.round(a + (b - a) * dark))})`;
+      cell.style.opacity = 1 - dark;
       free.style.opacity = part(p, .55, .7);
       free.style.transform = `scale(${(.94 + .06 * part(p, .55, .78)).toFixed(4)})`;
     });
