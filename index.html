@@ -118,6 +118,22 @@ a { color: inherit; }
 .vs em { color: var(--faith); }
 .part cite { font-style: normal; color: var(--stone); }
 .part .after { font-size: clamp(18px, 1.6vw, 21px); max-width: 38ch; text-wrap: pretty; }
+/* .duo: photo in a box at the side, the words on a card that sits over its corner. .flip puts the photo on the right.
+   He looks towards the words in both photos, so keep the sides if you swap them. */
+.duo { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; text-align: left; justify-items: stretch; max-width: 1440px; margin-inline: auto; }
+.duo > * { grid-row: 1; }
+.duo .ph { grid-column: 1 / 7; min-height: min(84vh, 720px); margin-bottom: clamp(48px, 13vh, 120px); }
+.duo .ph img { position: absolute; inset: -7% 0; height: 114%; transform: translateY(var(--py, 0)); }
+.duo .card { grid-column: 6 / 13; align-self: end; margin-top: clamp(56px, 20vh, 170px); position: relative; z-index: 1; background: var(--cream); padding: clamp(28px, 4vw, 60px) 0 0 clamp(24px, 4vw, 60px); display: grid; justify-items: start; gap: 22px; }
+.duo.flip .ph { grid-column: 7 / 13; } .duo.flip .card { grid-column: 1 / 8; padding-left: 0; padding-right: clamp(24px, 4vw, 60px); }
+.duo .vs { font-size: clamp(36px, min(4.4vw, 8.4vh), 68px); max-width: 19ch; }
+@media (max-width: 760px) {
+  .duo .ph, .duo.flip .ph { grid-column: 1 / -1; min-height: 0; aspect-ratio: 4 / 5; margin: 0 14% 0 calc(var(--gut) * -1); }
+  .duo.flip .ph { margin: 0 calc(var(--gut) * -1) 0 14%; }
+  .duo .card, .duo.flip .card { grid-row: 2; grid-column: 1 / -1; margin-top: -84px; }
+  .duo .vs { font-size: clamp(32px, 9vw, 44px); }
+  .duo .card { margin-left: 12%; } .duo.flip .card { margin-left: calc(var(--gut) * -1); margin-right: 16%; padding-left: var(--gut); }
+}
 .answer { background: var(--faith); color: #fff; }
 .answer .vs em, .answer cite { color: #fff; }
 .answer .vs em { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
@@ -148,11 +164,6 @@ a { color: inherit; }
 .reel .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
 .reel .frame video.on { opacity: 1; }
 .reel .frame[data-clip]::after { background: linear-gradient(to top, rgba(6,8,12,.96) 26%, rgba(6,8,12,.8) 32%, transparent 52%); } /* covers the captions burned into the clip */
-
-/* ---------- Image band ---------- */
-.band { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
-.band .ph { height: clamp(420px, 82vh, 860px); margin: 0; }
-@media (max-width: 760px) { .band .ph { height: 58vh; } }
 
 /* ---------- Pull quote ---------- */
 .pull { background: var(--ink); color: #fff; padding: clamp(110px, 18vh, 190px) var(--gut); display: grid; justify-items: center; text-align: center; gap: 30px; }
@@ -298,6 +309,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
   .hero-in { padding-top: 84px; padding-bottom: 28px; gap: 12px; }
   .hero blockquote { font-size: clamp(30px, min(13.5vh, 4.9vw), 54px); } .hero blockquote br { display: none; }
   .part { padding-block: 64px; gap: 18px; } .vs { font-size: clamp(30px, 11vh, 44px); max-width: 26ch; }
+  .duo .vs { font-size: clamp(26px, 9.5vh, 38px); } .duo .card { gap: 14px; }
   .hero .ph img { --pos: 60% 22%; }
   /* photo slides right and fades into the dark, so the verse sits beside his face, not over it */
   .hero { background: #080B11; } .hero .ph { left: 32%; background: none; }
@@ -362,11 +374,14 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
     </div>
   </div>
 
-  <section class="part" aria-labelledby="p5">
-    <h2 class="say rv" id="p5">This is how He receives you.</h2>
-    <blockquote class="vs" data-words>But when he was yet a great way off, his father saw him, and had compassion, <em style="white-space:nowrap">and ran</em>, and fell on his neck, and kissed him.</blockquote>
-    <cite class="mono-lbl rv">Luke 15:20 · KJV</cite>
-    <p class="after rv" style="--d:1">You may have turned Him away more than once. He still wants you, and He's still pursuing you.</p>
+  <section class="part duo" aria-labelledby="p5">
+    <figure class="ph"><img data-parallax=".07" data-lq="hand-raised" src="assets/hand-raised.webp" srcset="assets/hand-raised-800.webp 800w, assets/hand-raised.webp 1200w" sizes="(max-width: 760px) 86vw, 50vw" alt="Papa preaching at Lift Jesus Up Church, hand raised" loading="lazy" decoding="async" style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A5fw3qstozWcFt9oeU5GCRgDr0B4962Nd1FprAWlxbGB3IZRuDZUH730PasjwVdGDWNu8RiWJl3HBx0P58Va1qJtQ1q4/s2N5EQovAJOdvYdccU7y26D0sf/Qik07RytlHa6hCJrRWQ4UnfkYGCKsaFYPbXY1CWUMZSshBGMYUqO/vXD2H/H6n+8P516Pbfci/wCuY/rWVV2g7FQ1mrn/2Q==); --pos: 50% 6%"></figure>
+    <div class="card">
+      <h2 class="say rv" id="p5">This is how He receives you.</h2>
+      <blockquote class="vs" data-words>But when he was yet a great way off, his father saw him, and had compassion, <em style="white-space:nowrap">and ran</em>, and fell on his neck, and kissed him.</blockquote>
+      <cite class="mono-lbl rv">Luke 15:20 · KJV</cite>
+      <p class="after rv" style="--d:1">You may have turned Him away more than once. He still wants you, and He's still pursuing you.</p>
+    </div>
   </section>
 
   <section class="part answer" aria-labelledby="p6">
@@ -377,11 +392,14 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
     <div class="next rv" style="--d:2"><a class="btn" href="https://ig.me/m/papamabotja">Talk to me about it <i aria-hidden="true">→</i></a></div>
   </section>
 
-  <section class="part" aria-labelledby="p7">
-    <h2 class="say rv" id="p7">Now keep walking with Him.</h2>
-    <blockquote class="vs" data-words>If ye continue in my word, then are ye my disciples indeed; and ye shall know the truth, and <em>the truth shall make you free</em>.</blockquote>
-    <cite class="mono-lbl rv">John 8:31-32 · KJV</cite>
-    <p class="after rv" style="--d:1">Listen to a message, then open the Bible and study it for yourself.</p>
+  <section class="part duo flip" aria-labelledby="p7">
+    <figure class="ph"><img data-parallax=".07" data-lq="spirit-vs-flesh" src="assets/spirit-vs-flesh.webp" srcset="assets/spirit-vs-flesh-800.webp 800w, assets/spirit-vs-flesh.webp 1200w" sizes="(max-width: 760px) 86vw, 50vw" alt="Papa teaching Spirit vs Flesh, John 3:6" loading="lazy" decoding="async" style="--lq:url(data:image/jpeg;base64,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); --pos: 62% 40%"></figure>
+    <div class="card">
+      <h2 class="say rv" id="p7">Now keep walking with Him.</h2>
+      <blockquote class="vs" data-words>If ye continue in my word, then are ye my disciples indeed; and ye shall know the truth, and <em>the truth shall make you free</em>.</blockquote>
+      <cite class="mono-lbl rv">John 8:31-32 · KJV</cite>
+      <p class="after rv" style="--d:1">Listen to a message, then open the Bible and study it for yourself.</p>
+    </div>
   </section>
 
   <section class="msgs" id="messages" aria-labelledby="msgs-h">
@@ -407,11 +425,6 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
         <div class="cap"><b>Monday morning</b><span>Coming soon</span></div>
       </div>
     </div>
-  </section>
-
-  <section class="band" aria-label="Photos">
-    <figure class="ph"><img data-lq="hand-raised" src="assets/hand-raised.webp" srcset="assets/hand-raised-800.webp 800w, assets/hand-raised.webp 1200w" sizes="50vw" alt="Papa preaching at Lift Jesus Up Church, hand raised" loading="lazy" decoding="async" style="--lq:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A5fw3qstozWcFt9oeU5GCRgDr0B4962Nd1FprAWlxbGB3IZRuDZUH730PasjwVdGDWNu8RiWJl3HBx0P58Va1qJtQ1q4/s2N5EQovAJOdvYdccU7y26D0sf/Qik07RytlHa6hCJrRWQ4UnfkYGCKsaFYPbXY1CWUMZSshBGMYUqO/vXD2H/H6n+8P516Pbfci/wCuY/rWVV2g7FQ1mrn/2Q==); --pos: 50% 22%"></figure>
-    <figure class="ph"><img data-lq="spirit-vs-flesh" src="assets/spirit-vs-flesh.webp" srcset="assets/spirit-vs-flesh-800.webp 800w, assets/spirit-vs-flesh.webp 1200w" sizes="50vw" alt="Papa teaching Spirit vs Flesh, John 3:6" loading="lazy" decoding="async" style="--lq:url(data:image/jpeg;base64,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); --pos: 50% 30%"></figure>
   </section>
 
   <section class="about" id="about" aria-labelledby="about-h">
