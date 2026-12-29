@@ -18,4 +18,6 @@ Papa Mabotja's personal site. Plain HTML, CSS and a little JavaScript, no framew
 2. Reference it in the page as `<img data-lq="new-hero" src="assets/new-hero.webp" ...>`.
 3. Run `python3 tools/images.py`. It makes the WebP sizes and bakes the blurred preview into the page. Needs macOS (`sips`) and `cwebp` (`brew install webp`).
 
+`hand-raised-cut.webp` and `spirit-vs-flesh-cut.webp` (plus `-800`) are Papa cut out of those two photos, same size and position as the originals, drawn on top so his hand leaves the frame (`.pop` in `index.html`). Replace a photo and its cut-out together. The cut-outs come from macOS Vision's foreground mask.
+
 Hosted on GitHub Pages from `main`.
