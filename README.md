@@ -2,7 +2,7 @@
 
 Papa Mabotja's personal site. Plain HTML, CSS and a little JavaScript, no framework, no build step.
 
-- `index.html`: the site. One teaching from top to bottom ("He came looking for you", Luke 19:10 to John 8:31-32), then messages, Davar, about, follow. Serif italic is always scripture.
+- `index.html`: the site. One teaching from top to bottom ("He came looking for you", Luke 19:10 to John 8:31-32), then messages, photos, about, Davar, follow. Serif italic is always scripture.
 - `faith.html`: redirects to `/` (the old address, in case it was shared).
 - The Tech page and the Faith/Tech chooser were taken down on 2026-12-09. Both are in commit `6454a38` if Tech comes back.
 - `flow.js`, `flow.css`: loading and motion (blurred previews that pull into focus, a progress line that only shows on slow connections, scroll reveals, prefetch).
