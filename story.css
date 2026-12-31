@@ -1,0 +1,109 @@
+/* The teaching's scenes. Pairs with story.js: .live is a pinned act, .still is the same act as a plain section.
+   Phones cut a pinned stage off at the address bar, so story.js keeps the act's own background the colour of the ground. */
+/* every plain section paints its own cream, because story.js changes the page's background with the scene */
+main > section { background-color: var(--cream); }
+.act { position: relative; background: var(--cream); }
+.act .view { position: relative; height: 62vh; max-height: 560px; }
+.act canvas, .walk-view canvas, .crowd canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.act:not(.live):not(.still) .view { display: none; }
+.beat { padding: clamp(56px, 10vh, 100px) var(--gut); display: grid; justify-items: center; text-align: center; gap: 20px; }
+.beat cite, .beat .ref { font-style: normal; color: var(--stone); }
+.beat .after { font-size: clamp(17px, 1.5vw, 20px); max-width: 41ch; text-wrap: pretty; }
+.act .vs { font-size: clamp(32px, min(4.5vw, 7.6vh), 66px); max-width: 23ch; }
+.act[data-scene="anew"] .vs { max-width: 29ch; } .act[data-scene="anew"] .after { max-width: 62ch; } .act[data-scene="garden"] .after { max-width: 52ch; }
+/* .dusk: its words turn from dark to light as the evening comes down (--n, set by story.js) */
+.live .dusk { color: color-mix(in srgb, #F4EEE2 calc(var(--n, 0) * 100%), var(--navy)); } .live .dusk cite { color: color-mix(in srgb, #A9B2C4 calc(var(--n, 0) * 100%), var(--stone)); }
+.act .long .vs { max-width: 27ch; font-size: clamp(29px, min(4vw, 6.8vh), 58px); }
+.dark { color: #F4EEE2; } .dark .vs em { color: var(--faith-tint); } .dark cite, .dark .ref { color: #A9B2C4; }
+.act.night, .ink { background: var(--ink); }
+
+/* As plain sections, words meant for a dark scene bring their own dark */
+.act:not(.live):not(.night) .beat.dark { background: var(--ink); } .act:not(.live) .on-cloth { text-shadow: none; }
+.act.still .view { overflow: hidden; }
+.live { height: calc(var(--len) * 1vh); }
+.live .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+/* the sky's colour, from above the screen to its middle; it scrolls, so Safari shows it behind the status bar */
+.edge { position: absolute; inset: 0 0 auto; height: 100vh; height: 100lvh; } .live { overflow: clip; }
+.live .view { position: absolute; inset: 0; height: auto; max-height: none; }
+.live .beat { position: absolute; inset: 0 0 auto; padding-top: clamp(64px, 13vh, 130px); padding-bottom: 0; pointer-events: none; opacity: 0; will-change: opacity, transform; }
+.live .beat .w { transition: opacity .3s ease; } .live .beat .w:not(.lit) { opacity: .14; }
+.live .beat.low { inset: auto 0 0; padding-top: 0; padding-bottom: max(104px, 13vh); }
+.live .beat.mid { inset: 0; align-content: center; padding-block: 0 8vh; }
+.live .stmt-b p { font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -.035em; max-width: 19ch; text-wrap: balance; }
+.stmt-b p { font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 4.4vw, 58px); line-height: 1.05; letter-spacing: -.035em; max-width: 19ch; } .stmt-b em { font-style: normal; color: var(--faith); }
+
+/* What God gave, one at a time */
+.beat .after { text-wrap: balance; }
+.gifts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(22px, 2.8vw, 46px); max-width: 1080px; }
+.gifts li { display: grid; gap: 5px; justify-items: center; } .gifts b { font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 2vw, 27px); letter-spacing: -.02em; line-height: 1.15; }
+.live .gifts li { opacity: .12; transform: translateY(8px); transition: opacity .5s, transform .7s var(--ease); } .live .gifts li.lit { opacity: 1; transform: none; }
+
+/* The prison bars run the whole length of the act and scroll with it (nothing that must reach the screen's edge may be pinned) */
+.bars { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: clip; }
+.bars i { position: absolute; top: 0; bottom: 0; width: clamp(12px, 1.5vw, 22px); margin-left: calc(clamp(12px, 1.5vw, 22px) / -2); background: linear-gradient(to right, #05070B, #263349 45%, #0A0E15); box-shadow: 14px 0 26px rgba(8,11,17,.28); transform: translateY(-101%); }
+
+/* Mountain: words on the left on a wide screen, on top on a phone */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) { .live .beat.side { inset: 0 auto 0 0; width: 43%; align-content: center; justify-items: start; text-align: left; padding: 0 0 6vh var(--gut-l); } }
+.live .on-cloth .vs { max-width: 26ch; } .live .beat.low .vs { font-size: clamp(28px, min(3.7vw, 6.2vh), 54px); }
+.on-cloth { text-shadow: 0 2px 22px rgba(6,7,16,.75); } .on-cloth cite { color: #D5CFE4; }
+
+/* A stop on the walk through the tabernacle */
+.stop h3, .beat .big { font-family: var(--f-display); font-weight: 800; letter-spacing: -.04em; line-height: 1; } .stop h3 { font-size: clamp(30px, 3.6vw, 52px); } .beat .big { font-size: clamp(36px, 5vw, 72px); max-width: 11ch; text-wrap: balance; }
+.act .stop .vs { font-size: clamp(27px, min(3.3vw, 5.8vh), 48px); max-width: 21ch; color: #FFE2A6; } .act .stop .after { max-width: 34ch; } .live .stop { gap: 16px; }
+.act.still .view, .act.still canvas { background: var(--ink); }
+.live .view ~ .view { display: none; } /* only plain sections use the extra pictures; pinned, they would sit on top of the links */
+
+/* Every scripture opens in Davar. The mark is out of sight until you hover, focus or tap a reference, so it never fights the scene;
+   .lone shows it all the time, for a single scripture with nothing blue beside it. */
+.in-davar { position: relative; display: inline-flex; align-items: center; color: inherit; text-decoration: none; pointer-events: auto; }
+.in-davar::before { content: ""; position: absolute; inset: -14px -10px; }
+.in-davar img { width: 18px; height: 18px; flex: none; border-radius: 5px; background: #0B0B10; box-shadow: 0 0 0 1px rgba(245,158,11,.4); margin-right: -18px; opacity: 0; transform: scale(.5); transition: margin .4s var(--ease), opacity .25s, transform .4s var(--ease), box-shadow .3s; }
+.lone .in-davar img, .in-davar:focus-visible img, .in-davar.lit img { margin-right: 9px; opacity: 1; transform: none; }
+.in-davar:focus-visible img, .in-davar.lit img { box-shadow: 0 0 0 1px #F59E0B, 0 0 14px rgba(245,158,11,.6); }
+.in-davar:focus-visible, .in-davar.lit { text-decoration: underline; text-decoration-color: #F59E0B; text-underline-offset: 5px; }
+@media (hover: hover) { .in-davar:hover img { margin-right: 9px; opacity: 1; transform: none; box-shadow: 0 0 0 1px #F59E0B, 0 0 14px rgba(245,158,11,.6); } .in-davar:hover { text-decoration: underline; text-decoration-color: #F59E0B; text-underline-offset: 5px; } .lone .in-davar:hover img { transform: scale(1.18); } }
+
+@media (max-aspect-ratio: 1/1) { .js .hero-in { padding-bottom: 96px; } }
+
+/* "Keep scrolling": rests at the bottom of the story, speaks up when you stop, and takes you to the next part if you press it */
+.cue { position: fixed; z-index: 40; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 24px); display: inline-flex; align-items: center; height: 48px; padding: 0 5px; border: 0; border-radius: 999px; background: rgba(14,19,28,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 10px 30px rgba(8,11,17,.28); color: #fff; font: 600 15px/1 var(--f-body); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .5s, transform .6s var(--ease), visibility 0s .5s, background .3s; }
+.cue.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .5s, transform .6s var(--ease), background .3s; }
+.cue:hover { background: var(--ink); } .cue:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.cue svg { width: 38px; height: 38px; flex: none; } .cue circle { fill: none; stroke-width: 2.5; stroke: rgba(255,255,255,.2); } .cue .done { stroke: #fff; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; } .cue path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cue span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .7s var(--ease), opacity .3s, padding .7s var(--ease); } .cue.speak span, .cue:hover span, .cue:focus-visible span { max-width: 230px; opacity: 1; padding: 0 16px 0 10px; }
+.cue.speak path { animation: cue-down 1.5s ease-in-out infinite; } @keyframes cue-down { 0%, 100% { transform: translateY(-2.5px); } 50% { transform: translateY(3.5px); } }
+@media (prefers-reduced-motion: reduce) { .cue path { animation: none !important; } }
+.dv-src { font-family: var(--dv-ui); font-size: 14px; line-height: 1.5; color: var(--dv-fg); opacity: .72; max-width: 44ch; margin-top: 22px; }
+
+/* ---------- He never stopped coming ---------- */
+.came { padding: clamp(80px, 14vh, 150px) var(--gut) 0; } .came .part-h { display: grid; justify-items: center; text-align: center; gap: 16px; padding-bottom: clamp(40px, 8vh, 90px); }
+.came h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(38px, 6vw, 84px); line-height: .98; letter-spacing: -.045em; max-width: 13ch; text-wrap: balance; } .came .part-h p { max-width: 40ch; font-size: clamp(17px, 1.5vw, 20px); color: #C5CCDA; text-wrap: pretty; }
+.trail { position: relative; max-width: 1180px; margin: 0 auto; padding-bottom: clamp(90px, 18vh, 200px); } .trail ol { list-style: none; display: grid; gap: clamp(56px, 11vh, 120px); }
+.thread { position: absolute; inset: 0; width: 100%; height: 100%; } .thread path { fill: none; stroke: #FFD27A; stroke-width: 2.5; stroke-linecap: round; } .thread .base { stroke: rgba(255,255,255,.1); }
+.spark { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle, #fff 0 9%, rgba(255,226,160,.85) 16%, rgba(255,196,96,.26) 42%, transparent 70%); pointer-events: none; }
+.trail li { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 6vw, 96px); } .trail li:nth-child(even) .pic { order: 2; }
+.trail li:nth-child(even) .txt { text-align: right; justify-items: end; } .trail .pic svg { display: block; width: 100%; height: auto; overflow: visible; }
+.trail cite { font-style: normal; } .trail .txt { display: grid; gap: 12px; justify-items: start; } .trail h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(21px, 2vw, 28px); letter-spacing: -.02em; line-height: 1.2; }
+.trail .vs { font-size: clamp(28px, 3.1vw, 46px); max-width: 17ch; line-height: 1.08; }
+.js .trail li .txt { opacity: .22; transition: opacity .8s; } .js .trail li .pic .on { opacity: 0; transition: opacity 1.1s; } .js .trail li.lit .txt, .js .trail li.lit .pic .on { opacity: 1; }
+.flick { animation: flick 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; } @keyframes flick { from { transform: scale(1, .95) skewX(-2deg); } to { transform: scale(1.03, 1.05) skewX(2.5deg); } }
+@media (max-width: 760px) { .trail li, .trail li:nth-child(even) { grid-template-columns: 1fr; gap: 14px; } .trail li:nth-child(even) .pic { order: 0; } .trail .pic { width: 78%; } .trail li:nth-child(even) .pic { justify-self: end; } .trail .txt, .trail li:nth-child(even) .txt { text-align: center; justify-items: center; background: radial-gradient(closest-side, var(--ink) 70%, transparent); padding: 10px 0; } .trail .txt { justify-self: center; } }
+@media (prefers-reduced-motion: reduce) { .flick { animation: none; } }
+
+/* ---------- God in us ---------- */
+.within { padding: clamp(90px, 15vh, 160px) 0 0; } .within .part-in { padding: 0 var(--gut); display: grid; justify-items: center; text-align: center; gap: 24px; } .within cite { font-style: normal; color: var(--stone); } .within .after { font-size: clamp(18px, 1.6vw, 21px); max-width: 42ch; text-wrap: pretty; }
+.crowd { position: relative; height: clamp(260px, 46vh, 460px); margin-top: clamp(24px, 5vh, 56px); } html:not(.js) .crowd { display: none; }
+
+/* ---------- What are you carrying? ---------- */
+.load { padding: clamp(96px, 16vh, 170px) var(--gut) clamp(64px, 10vh, 110px); max-width: 1240px; margin: 0 auto; } .load > h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(38px, 6vw, 84px); line-height: .97; letter-spacing: -.045em; } .load > p { font-size: clamp(18px, 1.6vw, 21px); max-width: 46ch; margin-top: 18px; text-wrap: pretty; }
+.load ul { list-style: none; margin-top: clamp(30px, 5vh, 56px); display: grid; position: relative; } .load li { border-top: 1px solid var(--line); padding: 22px 0; display: grid; gap: 14px; } .load li button { all: unset; box-sizing: border-box; font-family: var(--f-display); font-weight: 700; font-size: clamp(25px, 3vw, 42px); letter-spacing: -.03em; line-height: 1.1; color: var(--navy); cursor: default; } .load li button:focus-visible { outline: 2px solid var(--faith); outline-offset: 4px; }
+.ans { display: grid; gap: 20px; } .ans > div { display: grid; gap: 8px; } .ans .mono-lbl { color: var(--stone); } .ans .lie { font-family: var(--f-display); font-weight: 600; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.25; letter-spacing: -.015em; } .ans .vs { font-size: clamp(31px, 3.6vw, 52px); max-width: 20ch; line-height: 1.07; color: var(--faith); } .ans cite { font-style: normal; }
+.load.on li button { cursor: pointer; transition: color .3s, padding .5s var(--ease); min-height: 44px; }
+@media (min-width: 761px) { .load.on ul { grid-template-columns: 5fr 7fr; grid-template-rows: repeat(6, auto); column-gap: clamp(30px, 6vw, 90px); min-height: 480px; align-content: start; } .load.on li { display: contents; } .load.on li button { grid-column: 1; padding: 15px 0; border-top: 1px solid var(--line); opacity: .58; } .load.on li:first-child button { border-top: 0; } .load.on li button:hover { opacity: .8; } .load.on li.open button { opacity: 1; padding-left: 26px; box-shadow: inset 4px 0 0 var(--faith); } .load.on .ans { grid-column: 2; grid-row: 1 / 7; align-self: center; visibility: hidden; opacity: 0; transform: translateY(14px); } .load.on li.open .ans { visibility: visible; opacity: 1; transform: none; transition: opacity .5s, transform .7s var(--ease); } }
+@media (max-width: 760px) { .load.on li { padding: 0; gap: 0; } .load.on li button { padding: 17px 34px 17px 0; position: relative; } .load.on li button::after { content: "+"; position: absolute; right: 4px; font-weight: 500; color: var(--faith); } .load.on li.open button::after { content: "−"; } .load.on li:not(.open) .ans { display: none; } .load.on .ans { padding: 4px 0 28px; } }
+.rest { display: grid; justify-items: center; text-align: center; gap: 24px; padding: clamp(48px, 8vh, 90px) var(--gut) clamp(150px, 27vh, 260px); } .rest cite { font-style: normal; color: var(--stone); } .rest .way { font-family: var(--f-verse); font-style: italic; font-size: clamp(23px, 2.2vw, 31px); line-height: 1.25; max-width: 34ch; margin-top: 14px; text-wrap: balance; }
+
+@media (max-width: 760px) and (orientation: portrait) { .live .beat:not(.low):not(.mid) { padding-top: 11vh; gap: 16px; } .act .after { font-size: 16px; line-height: 1.5; } }
+
+/* Phone on its side */
+@media (orientation: landscape) and (max-height: 500px) { .live .beat { padding-top: 26px; gap: 9px; } .act .vs { font-size: clamp(24px, 9vh, 36px); max-width: 32ch; } .live .stmt-b p, .stmt-b p { font-size: clamp(24px, 9vh, 34px); max-width: 26ch; } .beat .after { font-size: 15px; max-width: 60ch; } .live .beat.low { padding-bottom: 66px; } .cue { height: 40px; bottom: 12px; } .cue svg { width: 30px; height: 30px; } .live .beat.low .vs { font-size: clamp(22px, 8vh, 30px); max-width: 40ch; } .live .beat.mid { padding-block: 0; } .gifts b { font-size: 17px; } .walk-view { height: 86vh; } .beat .say { font-size: 18px; } .live .beat.side { padding: 0 0 0 var(--gut-l); } .live .stop h3 { font-size: 24px; } .live .stop .vs { font-size: 24px; } }

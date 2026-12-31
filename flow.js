@@ -100,43 +100,6 @@
     });
   });
 
-  /* ---------- [data-turn]: sin to the cross. Bars fall, hold, then part ---------- */
-  const turn = document.querySelector('[data-turn]');
-  if (turn && on && !reduce && CSS.supports('position', 'sticky')) {
-    turn.classList.add('turn-live');
-    turn.querySelectorAll('.rv').forEach(el => el.classList.add('in', 'now'));
-    const [cell, free] = turn.querySelectorAll('section');
-    const box = document.createElement('div');
-    box.className = 'turn-bars'; box.setAttribute('aria-hidden', 'true');
-    const n = innerWidth < 700 ? 6 : 10;
-    const bars = Array.from({ length: n }, (_, i) => {
-      const b = document.createElement('i'); b.style.left = (i + .5) / n * 100 + '%'; box.append(b); return b;
-    });
-    const stage = turn.firstElementChild;
-    turn.append(box);
-    const part = (p, a, b) => { const x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
-    onScroll(() => {
-      const r = turn.getBoundingClientRect();
-      if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
-      const p = -r.top / (r.height - stage.offsetHeight); // not innerHeight: it jumps when Safari's address bar shrinks
-      const open = part(p, .52, .78), reach = innerHeight + 160; // past the bottom, address bar and all
-      bars.forEach((b, i) => {
-        const late = ((i * 7) % n) / n * .12; // they don't fall in a neat row
-        const x = (i + .5) / n, away = i < n / 2 ? -x - .08 : 1 - x + .04; // just past its own edge, no further
-        b.style.visibility = open === 1 ? 'hidden' : 'visible';
-        const fall = part(p, .12 + late, .3 + late);
-        // each bar is as long as the whole section: slide its tip to where it should be on screen, then leave it fully down
-        const y = fall === 0 ? -r.height - 40 : fall === 1 ? 0 : Math.min(0, -r.height - r.top + fall * reach);
-        b.style.transform = `translate3d(${(away * open * innerWidth).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      });
-      const dark = part(p, .48, .62);
-      turn.style.backgroundColor = `rgb(${[[242, 14], [236, 19], [225, 28]].map(([a, b]) => Math.round(a + (b - a) * dark))})`;
-      cell.style.opacity = 1 - dark;
-      free.style.opacity = part(p, .55, .7);
-      free.style.transform = `scale(${(.94 + .06 * part(p, .55, .78)).toFixed(4)})`;
-    });
-  }
-
   /* ---------- [data-clip]: a few silent seconds of a posted message, once per visit into view ----------
      Skipped on data saver, slow connections and reduced motion; those keep the still. */
   const net = navigator.connection || {};
@@ -196,6 +159,28 @@
   document.querySelectorAll('[data-year]').forEach(y => { y.textContent = Math.max(+y.textContent, new Date().getFullYear()); });
   const band = document.querySelector('.credit-band');
   if (band) band.addEventListener('pointermove', e => { const r = band.getBoundingClientRect(); band.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); });
+
+  /* ---------- Links out: say where they go and ask first, then open in a new tab ---------- */
+  const leave = document.getElementById('leave');
+  if (leave && leave.showModal) {
+    const NAMES = { 'ig.me': 'Instagram', 'instagram.com': 'Instagram', 'tiktok.com': 'TikTok', 'facebook.com': 'Facebook', 'play.google.com': 'Google Play', 'davarapp.co.za': 'Davar', 'adakindigital.com': 'Adakin Digital' };
+    const go = leave.querySelector('[data-leave-go]');
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="http"]');
+      if (!a || a === go || a.host === location.host) return;
+      e.preventDefault();
+      const host = a.hostname.replace(/^www\./, '');
+      leave.querySelector('[data-leave-name]').textContent = a.classList.contains('in-davar') ? a.title.replace('Read ', '') : NAMES[host] || 'another website'; // "John 3:16 in Davar"
+      leave.querySelector('[data-leave-host]').textContent = host;
+      go.href = a.href;
+      a.classList.add('lit'); // on a phone there's no hover, so the mark lights while the box is open
+      leave.addEventListener('close', () => a.classList.remove('lit'), { once: true });
+      leave.showModal();
+    });
+    go.addEventListener('click', () => leave.close());
+    leave.querySelector('[data-leave-stay]').addEventListener('click', () => leave.close());
+    leave.addEventListener('click', e => { if (e.target === leave) { const r = leave.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) leave.close(); } });
+  }
 
   /* ---------- Prefetch the page behind a link the moment you show intent ---------- */
   const fetched = new Set();
