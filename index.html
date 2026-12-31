@@ -154,8 +154,10 @@ a { color: inherit; }
 .msgs { padding: 0 0 clamp(96px, 14vh, 150px); }
 .msgs-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 0 var(--gut) 28px; }
 .msgs h2, .about h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(40px, 6vw, 84px); line-height: .95; letter-spacing: -0.045em; }
-.msgs-head a { text-decoration: none; color: var(--stone); white-space: nowrap; }
-.msgs-head a:hover { color: var(--navy); }
+/* Where to watch: Instagram is the main one (filled), the rest are outlined */
+.watch { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .watch span { color: var(--stone); margin-right: 4px; }
+.watch a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--navy); color: var(--navy); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: background .3s, color .3s; }
+.watch a.main, .watch a:hover { background: var(--navy); color: #fff; } .watch a.main:hover { background: var(--faith); border-color: var(--faith); } .watch i { font-style: normal; }
 .reel-row { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(210px, 23vw, 300px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 0 var(--gut) 8px; scroll-padding-inline: var(--gut); scrollbar-width: none; }
 .reel-row::-webkit-scrollbar { display: none; }
 .reel { scroll-snap-align: start; text-decoration: none; color: #fff; display: block; position: relative; }
@@ -278,7 +280,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
 
 @media (max-width: 520px) {
   .top ul { gap: 14px; } .top ul .wide { display: none; }
-  .msgs-head { flex-direction: column; align-items: start; gap: 8px; }
+  .msgs-head { flex-direction: column; align-items: start; gap: 18px; } .watch span { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -423,7 +425,11 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
   <section class="msgs" id="messages" aria-labelledby="msgs-h">
     <div class="msgs-head">
       <h2 id="msgs-h" class="rv">Messages<span class="dot">.</span></h2>
-      <a class="mono-lbl rv" style="--d:1" href="https://www.instagram.com/papamabotja/">All on Instagram →</a>
+      <nav class="watch rv" style="--d:1" aria-label="Where to watch">
+        <span class="mono-lbl">Watch on</span>
+        <a class="main" href="https://www.instagram.com/papamabotja/">Instagram <i>→</i></a>
+        <a href="https://www.tiktok.com/@papamabotja">TikTok</a>
+      </nav>
     </div>
     <div class="reel-row" role="group" tabindex="0" aria-label="Short messages, scroll sideways">
       <a class="reel rv" href="https://www.instagram.com/papamabotja/">
