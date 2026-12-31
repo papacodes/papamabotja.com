@@ -8,12 +8,14 @@ Papa Mabotja's personal site. Plain HTML, CSS and a little JavaScript, no framew
 - `flow.js`, `flow.css`: loading and motion (blurred previews that pull into focus, a progress line that only shows on slow connections, scroll reveals, prefetch).
   - `data-words`: a verse lights up word by word on scroll.
   - `data-clip`: a silent clip under 5 seconds plays once over a posted message. Skipped on data saver, slow connections and reduced motion.
-- `story.js`, `story.css`: the teaching's scenes, drawn by code on `<canvas>` (no image files). Gold light only ever means God's presence, and He is never drawn as a figure.
+- `story.js`, `story.css`: the teaching, told in cut paper on `<canvas>`, with no image files. Rules, taken from Davar's Christmas star: thick textured paper in close tones, every edge cut so it catches the light and drops a shadow, and one other colour only, warm light coming from behind. That light only ever means God's presence, and He is never drawn as a figure. `cut()` makes one sheet, `lay()` puts it down, `stack()` makes sheets just before they're needed and throws them away after, so phones don't run out of memory.
   - `data-scene`: which scene. `--len`: how long it is, in screens x 100. `data-at="in out"` on a `.beat`: when those words arrive and leave (0 to 1).
   - The words live in `index.html`, in order, and read as plain sections without JavaScript or with reduced motion.
   - The order and wording follow Scripture first. Genesis 2 and 3 run as written: given, commanded (2:17), taken (3:6), hidden (3:8), called (3:9), told the cost (3:16-19). Check any new line against the passage, not only the quote.
-  - `data-scene="tent"` is one unbroken shot. The mountain, stars and cloud are painted; the camp and the tabernacle are filmed (`assets/tabernacle/`, stills of Davar's 3D model relit at night); the veil, the cross and the empty light are painted again. `SHOTS` in `story.js` says when each shot is on screen. Pictures load just before they're needed, and only one per shot on data saver or slow connections. Any missing picture is covered by its neighbour.
-  - `versions/`: earlier tabernacles, each a complete `story.js`. To go back, point the `story.js` script tag in `index.html` at `versions/story-walk.js` (the painted walk-through) or `versions/story-shadows.js` (shadows on linen).
+  - `data-scene="tent"` is one unbroken shot: the cloud on Sinai, the camp, the glory moving to the tent, then each piece of the tabernacle cut out of its own sheet (`PIECE`), the veil, the cross, the veil torn, the empty tomb.
+  - "See Davar's rendering" (`[data-render]`) swaps the paper for Davar's own 3D picture of that piece (`assets/tabernacle/`, loaded only when asked for).
+  - `#lesson` opens the full lesson on Davar. Its QR code is drawn into the page and holds the same address as the button: if the lesson's address changes, change the button, `data-share` and the code together.
+  - `versions/`: earlier versions of `story.js`: `story-film.js` (filmed tabernacle), `story-walk.js` (painted walk-through), `story-shadows.js` (shadows on linen). For an exact copy of the filmed site, use commit `843bc4c`.
   - Extra `.view` divs are the still pictures shown when an act is a plain section.
   - `[data-load]`: "What are you carrying?"
 - `.in-davar`: every scripture reference opens that verse at `davarapp.co.za/verse/<book>/<chapter>/<verse>`. Give any new reference the same link.

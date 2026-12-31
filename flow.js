@@ -170,7 +170,7 @@
       if (!a || a === go || a.host === location.host) return;
       e.preventDefault();
       const host = a.hostname.replace(/^www\./, '');
-      leave.querySelector('[data-leave-name]').textContent = a.classList.contains('in-davar') ? a.title.replace('Read ', '') : NAMES[host] || 'another website'; // "John 3:16 in Davar"
+      leave.querySelector('[data-leave-name]').textContent = a.dataset.name ? a.dataset.name : a.classList.contains('in-davar') ? a.title.replace('Read ', '') : NAMES[host] || 'another website'; // "John 3:16 in Davar"
       leave.querySelector('[data-leave-host]').textContent = host;
       go.href = a.href;
       a.classList.add('lit'); // on a phone there's no hover, so the mark lights while the box is open
@@ -181,6 +181,12 @@
     leave.querySelector('[data-leave-stay]').addEventListener('click', () => leave.close());
     leave.addEventListener('click', e => { if (e.target === leave) { const r = leave.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) leave.close(); } });
   }
+
+  /* ---------- "Share it": the phone's own share sheet, or the link copied ---------- */
+  document.querySelectorAll('[data-share]').forEach(b => { const was = b.textContent; b.addEventListener('click', async () => {
+    const url = b.dataset.share; if (navigator.share) { try { await navigator.share({ title: 'The Architecture of Redemption', text: 'A free Bible lesson on Davar: The Architecture of Redemption', url }); } catch {} return; }
+    try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; } catch { b.textContent = 'Press and hold the button beside this to copy'; } setTimeout(() => { b.textContent = was; }, 2600);
+  }); });
 
   /* ---------- Prefetch the page behind a link the moment you show intent ---------- */
   const fetched = new Set();
