@@ -182,6 +182,14 @@
     leave.addEventListener('click', e => { if (e.target === leave) { const r = leave.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) leave.close(); } });
   }
 
+  /* ---------- Papa's mark, or any of his own words in the teaching: say whose words they are ---------- */
+  const whose = document.getElementById('whose');
+  if (whose && whose.showModal) {
+    document.addEventListener('click', e => { if (e.target.closest('a, .page, dialog') || (e.target.closest('button') && !e.target.closest('.pm-mark')) || String(getSelection())) return; if (e.target.closest('.mine, .beat .after, .trail h3, .within .after, .came .part-h p, .card .after, .answer .after, .ans .ctx p')) whose.showModal(); });
+    whose.querySelector('[data-whose-close]').addEventListener('click', () => whose.close());
+    whose.addEventListener('click', e => { const r = whose.getBoundingClientRect(); if (e.target === whose && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) whose.close(); });
+  }
+
   /* ---------- "Share it": the phone's own share sheet, or the link copied ---------- */
   document.querySelectorAll('[data-share]').forEach(b => { const was = b.textContent; b.addEventListener('click', async () => {
     const url = b.dataset.share; if (navigator.share) { try { await navigator.share({ title: 'The Architecture of Redemption', text: 'A free Bible lesson on Davar: The Architecture of Redemption', url }); } catch {} return; }
