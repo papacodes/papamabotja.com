@@ -24,6 +24,7 @@ d.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'){i.cl
 (function (d, r) {
   var S = 'resume-key', k = location.hash.slice(1), linked = /^[\w-]{43}$/.test(k);
   if (!linked) try { k = sessionStorage.getItem(S) || ''; } catch (e) { k = ''; }
+  addEventListener('hashchange', function () { if (/^[\w-]{43}$/.test(location.hash.slice(1))) location.reload(); }); // opened the link while already on the locked page
   if (!k || !window.crypto || !crypto.subtle) return;
   r.dataset.lock = 'try'; // crystals.js waits for the answer
   var bytes = function (b) { return Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); }); };
@@ -38,7 +39,6 @@ d.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'){i.cl
     })
     .catch(function () { try { sessionStorage.removeItem(S); } catch (e) {} var p = d.querySelector('[data-note]'); if (p && linked) p.textContent = "This link doesn't open my résumé any more. Ask me for a new one."; })
     .then(function () { delete r.dataset.lock; d.dispatchEvent(new Event('scenes')); });
-  addEventListener('hashchange', function () { if (/^[\w-]{43}$/.test(location.hash.slice(1))) location.reload(); });
 })(document, document.documentElement);
 </script>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/bricolage-grotesque.woff2" crossorigin>
