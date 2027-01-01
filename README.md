@@ -4,7 +4,13 @@ Papa Mabotja's personal site. Plain HTML, CSS and a little JavaScript, no framew
 
 - `index.html`: the site. One teaching from top to bottom (God keeps coming to us: the garden, the command, the choice, God's question, the cost, those He came to, the mountain and the tabernacle, Jesus and the veil, God in us, the garden again, "What are you carrying?"), then messages, about, Davar, follow. Serif italic is always scripture.
 - `faith.html`: redirects to `/` (the old address, in case it was shared).
-- The Tech page and the Faith/Tech chooser were taken down on 2026-12-09. Both are in commit `6454a38` if Tech comes back.
+- `ai/index.html`: how he works with AI (the Workspace Method). One cube of crystal gains a cube for each of the six layers as you scroll.
+- `resume/index.html`: his résumé, locked. Without the private link it shows a closed bud and a way to ask for one. With it, a crystal flower opens year by year, then the plain version, which also prints. **Never commit the readable résumé: this repo is public.** Only `resume/resume.json` (scrambled) belongs here. How to edit it or change the link: `tools/lock-resume.mjs`. It has `noindex`, and it stands on its own: nothing on it links to the other pages.
+- `davar/index.html`: why he built Davar. A rough stone finds its shape, and lights up when the idea turns to Scripture. The product itself stays on davarapp.co.za.
+- `pages.css`: the shared look of those three pages.
+- `assets/blueprint-*.svg`: each crystal as a technical drawing, used behind long text (`.plan`). Drawn from the real shapes in `crystals.js` by `node tools/blueprints.mjs`; run it again if a shape changes.
+- `crystals.js`, `crystals.css`: the four crystals, drawn live with WebGL, no image files. `<footer class="worlds">` shows every page but the one you're on, Faith biggest. `<div class="scene" data-stone>` is the scroll scene. Without WebGL 2 the footer is plain links.
+- The first Tech page and the Faith/Tech chooser are in commit `6454a38`.
 - `flow.js`, `flow.css`: loading and motion (blurred previews that pull into focus, a progress line that only shows on slow connections, scroll reveals, prefetch).
   - `data-words`: a verse lights up word by word on scroll.
   - `data-clip`: a silent clip under 5 seconds plays once over a posted message. Skipped on data saver, slow connections and reduced motion.

@@ -163,7 +163,7 @@
   /* ---------- Links out: say where they go and ask first, then open in a new tab ---------- */
   const leave = document.getElementById('leave');
   if (leave && leave.showModal) {
-    const NAMES = { 'ig.me': 'Instagram', 'instagram.com': 'Instagram', 'tiktok.com': 'TikTok', 'facebook.com': 'Facebook', 'play.google.com': 'Google Play', 'davarapp.co.za': 'Davar', 'adakindigital.com': 'Adakin Digital' };
+    const NAMES = { 'ig.me': 'Instagram', 'instagram.com': 'Instagram', 'tiktok.com': 'TikTok', 'facebook.com': 'Facebook', 'play.google.com': 'Google Play', 'davarapp.co.za': 'Davar', 'adakindigital.com': 'Adakin Digital', 'linkedin.com': 'LinkedIn' };
     const go = leave.querySelector('[data-leave-go]');
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="http"]');

@@ -116,7 +116,7 @@ main > section { background-color: var(--cream); }
 .crowd { position: relative; height: clamp(260px, 46vh, 460px); margin-top: clamp(24px, 5vh, 56px); } html:not(.js) .crowd { display: none; }
 
 /* ---------- What are you carrying? ---------- */
-.load { padding: var(--sec) var(--gut) clamp(64px, 10vh, 110px); max-width: 1240px; margin: 0 auto; } .load > h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(38px, 6vw, 84px); line-height: .97; letter-spacing: -.045em; } .load > p { font-size: clamp(18px, 1.6vw, 21px); max-width: 46ch; margin-top: 18px; text-wrap: pretty; }
+.load { padding: var(--sec) max(var(--gut), calc((100% - 1240px) / 2 + var(--gut))) clamp(64px, 10vh, 110px); } .load > h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(38px, 6vw, 84px); line-height: .97; letter-spacing: -.045em; } .load > p { font-size: clamp(18px, 1.6vw, 21px); max-width: 46ch; margin-top: 18px; text-wrap: pretty; }
 .load ul { list-style: none; margin-top: clamp(30px, 5vh, 56px); display: grid; position: relative; } .load li { border-top: 1px solid var(--line); padding: 22px 0; display: grid; gap: 14px; } .load li button { all: unset; box-sizing: border-box; font-family: var(--f-display); font-weight: 700; font-size: clamp(25px, 3vw, 42px); letter-spacing: -.03em; line-height: 1.1; color: var(--navy); cursor: default; } .load li button:focus-visible { outline: 2px solid var(--faith); outline-offset: 4px; }
 .ans { display: grid; gap: 20px; } .ans > div { display: grid; gap: 8px; } .ans .mono-lbl { color: var(--stone); } .ans .lie { font-family: var(--f-display); font-weight: 600; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.25; letter-spacing: -.015em; } .ans .vs { font-size: clamp(31px, 3.6vw, 52px); max-width: 20ch; line-height: 1.07; color: var(--faith); } .ans cite { font-style: normal; }
 .ans .vs.long { font-size: clamp(27px, 2.9vw, 42px); max-width: 25ch; }
@@ -154,4 +154,8 @@ main > section { background-color: var(--cream); }
 .about-kjv { border-top: 1px solid var(--line); padding: clamp(48px, 8vh, 80px) var(--gut); } .about-kjv h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 2vw, 28px); letter-spacing: -.02em; line-height: 1.2; }
 .kjv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(28px, 4vw, 64px); margin-top: 24px; } .kjv-grid h3 { font-size: 16px; font-weight: 600; line-height: 1.4; } .kjv-grid p { font-size: 16px; line-height: 1.6; max-width: 46ch; margin-top: 4px; color: #4C5566; text-wrap: pretty; }
 @media (max-width: 860px) { .kjv-grid { grid-template-columns: 1fr; } }
-.paper footer { background-image: var(--grain); background-size: 317px; }
+
+/* ---------- The Faith crystal as a technical drawing, behind the two longest stretches of text (made by tools/blueprints.mjs) ---------- */
+.plan { position: relative; isolation: isolate; } .plan::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--faith); opacity: .17; -webkit-mask: url(assets/blueprint-faith.svg) no-repeat calc(50% + 430px) 50px / 900px; mask: url(assets/blueprint-faith.svg) no-repeat calc(50% + 430px) 50px / 900px; }
+.about-kjv.plan::before { inset: 0; opacity: .14; -webkit-mask: url(assets/blueprint-faith-2.svg) no-repeat calc(100% - 40px) 50% / 360px; mask: url(assets/blueprint-faith-2.svg) no-repeat calc(100% - 40px) 50% / 360px; }
+@media (max-width: 760px) { .plan::before { opacity: .11; -webkit-mask-size: 540px; mask-size: 540px; -webkit-mask-position: calc(50% + 110px) 40px; mask-position: calc(50% + 110px) 40px; } .about-kjv.plan::before { opacity: .1; } }

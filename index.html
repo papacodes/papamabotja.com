@@ -30,9 +30,11 @@ d.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'){i.cl
 <link rel="preload" as="image" href="assets/hero-crop.webp" imagesrcset="assets/hero-crop-800.webp 800w, assets/hero-crop.webp 1300w" imagesizes="100vw">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic.woff2" crossorigin>
 <link rel="stylesheet" href="flow.css?v=5">
-<link rel="stylesheet" href="story.css?v=26">
-<script src="flow.js?v=21" defer></script>
+<link rel="stylesheet" href="story.css?v=28">
+<link rel="stylesheet" href="crystals.css?v=1">
+<script src="flow.js?v=22" defer></script>
 <script src="story.js?v=25" defer></script>
+<script src="crystals.js?v=1" defer></script>
 <style>
 /* Fonts are served from this site (assets/fonts, all SIL OFL). Playfair and Frank Ruhl hold only the letters they draw: "Davar" and its Hebrew. */
 @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-display: swap; font-weight: 500 800; font-stretch: 100%; src: url(assets/fonts/bricolage-grotesque.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -274,10 +276,6 @@ a { color: inherit; }
 
 .follow .talk { font-size: clamp(18px, 1.6vw, 21px); max-width: 32ch; }
 .talk a { text-decoration-color: var(--faith); text-underline-offset: 6px; }
-
-footer { padding: 28px var(--gut) calc(40px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 14px; color: var(--stone); text-align: center; }
-footer .pm { height: 34px; width: auto; color: var(--navy); }
-footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--navy); margin-right: -.34em; }
 
 @media (max-width: 520px) {
   .top ul { gap: 14px; } .top ul .wide { display: none; }
@@ -588,7 +586,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
     </div>
   </section>
 
-  <section class="load" data-load aria-labelledby="load-h">
+  <section class="load plan" data-load aria-labelledby="load-h">
     <h2 id="load-h" class="rv">What are you carrying?</h2>
     <p class="rv" style="--d:1">We were never made to carry life without Him, so we pick up something else to live by. Choose yours, and hear what Jesus says.</p>
     <ul>
@@ -719,6 +717,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
       <div class="dv-cta rv" style="--d:4">
         <a class="dv-btn" href="https://play.google.com/store/apps/details?id=com.adakindigital.davar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.6-9.7zm10.8 8.5 2.8-2.8L6.9 1.6zm0 2.4L6.9 22.4l11.3-6.4zm4.1-4.5-2.9 3.3 2.9 3.3 1.9-1.1c1-.6 1-1.8 0-2.4z"/></svg> Get it free on Google Play <i>→</i></a>
         <a class="dv-link" href="https://davarapp.co.za" target="_blank" rel="noopener">On iPhone or a computer? Use it on the web</a>
+        <a class="dv-link" href="davar/" data-prefetch>Why I built it</a>
       </div>
       <p class="dv-src rv" style="--d:4">Every scripture on this page is from the King James Version in Davar. Tap any Scripture to open it there.</p>
     </div>
@@ -739,7 +738,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
     </ul>
   </section>
 
-  <section class="about-kjv" id="scripture" aria-labelledby="kjv-h">
+  <section class="about-kjv plan" id="scripture" aria-labelledby="kjv-h">
     <h2 id="kjv-h" class="rv">About the Scriptures here</h2>
     <div class="kjv-grid rv" style="--d:1">
       <div><h3>Which Bible</h3><p>Scripture is quoted from the King James Version (KJV), also called the Authorized Version, as it appears in Davar. Tap any of them to open it there. “…” shows where a quote starts partway through a verse. In the United Kingdom, rights in the Authorized Version are vested in the Crown.</p></div>
@@ -749,10 +748,17 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
   </section>
 </main>
 
-<footer>
-  <svg class="pm" viewBox="0 0 1927 771" aria-hidden="true"><use href="#pm"/></svg>
-  <span class="nm">Papa Mabotja</span>
-  <small><a href="#top" style="text-decoration:none">Back to top</a> · <a href="#scripture" style="text-decoration:none">About the Scriptures</a> · © <span data-year>2027</span></small>
+<!-- The crystals: every page but this one. Plain links until crystals.js draws them. -->
+<footer class="worlds">
+  <svg class="tear" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffdf7"/><path fill="#F2ECE1"/></svg>
+  <div class="id"><svg class="pm" viewBox="0 0 1927 771" aria-hidden="true"><use href="#pm"/></svg><span class="nm">Papa Mabotja</span></div>
+  <nav aria-label="More of Papa Mabotja">
+    <a data-stone="1" href="ai/" data-prefetch><b>AI workflow</b></a>
+    <a data-stone="2" href="resume/" data-prefetch><b>Résumé</b></a>
+    <a data-stone="3" href="davar/" data-prefetch><b>Davar</b></a>
+  </nav>
+  <small><a href="#top">Back to top</a> · <a href="#scripture">About the Scriptures</a> · © <span data-year>2027</span></small>
+  <p role="status"></p>
 </footer>
 
 <a class="credit-band" href="https://adakindigital.com/?utm_source=papamabotja.com&amp;utm_medium=footer_band&amp;utm_campaign=client_showcase" target="_blank" rel="noopener" aria-label="Website by Adakin Digital. Visit adakindigital.com">
