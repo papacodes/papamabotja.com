@@ -32,10 +32,28 @@ main > section { background-color: var(--cream); }
 .live .stmt-b p { font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -.035em; max-width: 19ch; text-wrap: balance; }
 .stmt-b p { font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 4.4vw, 58px); line-height: 1.05; letter-spacing: -.035em; max-width: 19ch; } .stmt-b em { font-style: normal; color: var(--faith); }
 
+/* ---------- Two voices, so nobody mistakes one for the other ----------
+   Papa's own words: plain letters under his signature. Scripture: slanted, in quotation marks, and introduced ("The Bible says", or data-by),
+   with a short line joining it to the statement it supports. Commentary that rests on a verse it doesn't quote says "Based on". */
+:is(.beat, .part-in, .card, .answer) > .say::before, .beat > .big::before, .stmt-b > p::before, .trail h3::before, .key .mine::before { content: ""; display: block; width: 52px; height: 21px; margin: 0 auto 8px; background: var(--faith); -webkit-mask: url(assets/signature.svg) center / contain no-repeat; mask: url(assets/signature.svg) center / contain no-repeat; }
+:is(.beat, .txt, .part-in, .card, .answer, .rest) > .vs::before { content: "The Bible says"; display: block; padding-top: 20px; margin-bottom: 9px; background: linear-gradient(currentColor, currentColor) top center / 1px 13px no-repeat; font: 500 12px/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; opacity: .72; }
+.vs[data-by]::before { content: attr(data-by) !important; } .rest > .vs::before { padding-top: 0 !important; background: none !important; }
+.dark > .say::before, .dark > .big::before, .dark .trail h3::before { background: var(--faith-tint); } .dusk > .say::before, .answer > .say::before { background: currentColor; }
+.card > .say::before, .trail h3::before { margin-left: 0; } .card > .vs::before, .trail .txt > .vs::before { background-position: top left; }
+@media (min-width: 761px) { .trail li:nth-child(even) h3::before { margin: 0 0 8px auto; } .trail li:nth-child(even) .txt > .vs::before { background-position: top right; } }
+@media (max-width: 760px) { .trail .txt h3::before { margin-inline: auto; } .trail .txt > .vs::before { background-position: top center; } }
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) { .live .side > .say::before, .live .side > .big::before { margin-left: 0; } .live .side > .vs::before { background-position: top left; } }
+.live .beat.dark .after, .live .beat.dark .based { text-shadow: 0 1px 12px rgba(8,12,26,.75); } .live .beat.dark .based { color: #CBD3E2; }
+.based { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px .8em; } .based .in-davar + .in-davar::after { content: none; }
+.key { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 20px; padding: 9px 20px 10px; border-radius: 4px; background: var(--cream); color: var(--navy); box-shadow: 0 1px 2px rgba(20,30,20,.3), 0 8px 20px rgba(20,30,20,.22); font-size: 15px; line-height: 1.5; transform: rotate(-.6deg); } .paper .key { background-image: var(--grain); background-size: 317px; } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { font-family: var(--f-verse); font-size: 1.28em; line-height: 1; } .key .mine::before { width: 38px; height: 15px; margin: 0; flex: none; }
+.live .beat { padding-top: clamp(56px, 10vh, 104px); } .live .beat.low { padding-bottom: max(94px, 10.6vh); }
+@media (max-width: 760px) and (orientation: portrait) { .live .beat:not(.low):not(.mid) { padding-top: 8vh !important; gap: 12px !important; } .live .stop { gap: 10px !important; } .beat > .say::before, .beat > .big::before, .stmt-b > p::before { width: 46px; height: 18px; margin-bottom: 6px; } .beat > .vs::before { padding-top: 15px; margin-bottom: 8px; background-size: 1px 10px; } .live .beat .big { font-size: 30px; max-width: 16ch; } .beat .based { margin-top: -4px; font-size: 11px; letter-spacing: .12em; } }
+@media (orientation: landscape) and (max-height: 500px) { .live .beat > .say::before, .live .beat > .big::before, .live .stmt-b > p::before { display: none; } .live .beat > .vs::before { padding-top: 0; margin-bottom: 5px; background: none; font-size: 10px; } .key { display: none; } .live .beat { padding-top: 26px; } .live .beat.low { padding-bottom: 66px; } }
+
 /* What God gave, one at a time */
 .beat .after { text-wrap: balance; }
-.gifts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(22px, 2.8vw, 46px); max-width: 1080px; }
-.gifts li { display: grid; gap: 5px; justify-items: center; } .gifts b { font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 2vw, 27px); letter-spacing: -.02em; line-height: 1.15; }
+.gifts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(20px, 2vw, 34px); max-width: 1080px; }
+.gifts li { display: grid; gap: 5px; justify-items: center; } .gifts b { font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 1.7vw, 25px); letter-spacing: -.02em; line-height: 1.15; }
 .live .gifts li { opacity: .12; transform: translateY(8px); transition: opacity .5s, transform .7s var(--ease); } .live .gifts li.lit { opacity: 1; transform: none; }
 
 /* The prison bars run the whole length of the act and scroll with it (nothing that must reach the screen's edge may be pinned) */

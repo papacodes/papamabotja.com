@@ -32,6 +32,7 @@
 
   /* Pictures that take a moment to draw are made one at a time while the page is idle, or on the spot if they're needed first */
   const jobs = [];
+  let lively = 0; // until this moment, draw every frame: something is shaking
 
   /* ---------- Cut paper ----------
      The look of Davar's Christmas star, told as a pop-up book. Rules: thick textured paper in close tones; every edge is cut, so it catches
@@ -123,12 +124,26 @@
 
   /* ---------- Sinai, then the camp, then the glory over the tent (Exodus 19:18-20, 40:34) ---------- */
   const sinai = () => {
-    let W, H, tall, cx, hy, tw, mw, mh, S, doors, C, stars; const g = stack();
-    const ridge = (x, pts, r, rough) => { let a = pts; for (let k = 0, q = rough; k < 4; k++, q *= .52) a = a.flatMap((p, i) => i < a.length - 1 ? [p, [(p[0] + a[i + 1][0]) / 2, (p[1] + a[i + 1][1]) / 2 + (r() - .5) * q]] : [p]); x.beginPath(); a.forEach(p => x.lineTo(...p)); x.lineTo(a[a.length - 1][0], mh + PAD); x.lineTo(a[0][0], mh + PAD); x.fill(); };
+    let W, H, tall, cx, hy, tw, mw, mh, S, doors, C, stars, R, q1 = -99, q2 = -99, armed = 2; const g = stack();
+    /* The mount quaked greatly (Exodus 19:18). A tremor as the cloud comes down, the full shake when it lands, and then the mountain is still.
+       Pieces break off the ridges and tumble down the slope they were cut from; each path is worked out once, here, and played back. */
+    const quake = s => s < 0 || s > 4.2 ? 0 : min(1, s / .16) * (s < 1.3 ? 1 : Math.exp((1.3 - s) * 1.5)), shape = (x, r, seed) => { const q = rng(seed), n = 6 + floor(q() * 3); x.beginPath(); for (let i = 0; i < n; i++) { const a = (i + q() * .6) / n * TAU, l = r * lerp(.66, 1.08, q()); x.lineTo(cos(a) * l, sin(a) * l * .84); } x.fill(); };
+    const tumble = (L, u0, r, q) => {
+      const at = v => { let i = 1; while (i < L.length - 1 && L[i][0] < v) i++; const [a, b] = [L[i - 1], L[i]], k = (b[1] - a[1]) / (b[0] - a[0] || 1); return [a[1] + (v - a[0]) * k, k]; }, peak = L.reduce((m, n) => n[1] < m[1] ? n : m)[0], dir = u0 * mw < peak ? -1 : 1, G = mh * 1.9, path = [], dt = 1 / 60;
+      let px = u0 * mw, py = at(px)[0] - r * .3, vx = dir * mh * lerp(.1, .3, q()), vy = -mh * lerp(.12, .34, q()), a = q() * TAU, w = dir * lerp(2, 6, q()), still = 0;
+      for (let n = 0; n < 330 && still < 6; n++) {
+        path.push(px, py, a); vy += G * dt; px += vx * dt; py += vy * dt; a += w * dt; if (px < 2 || px > mw - 2) { vx = 0; px = clamp(px, 2, mw - 2); } const [gy, k] = at(px);
+        if (py > gy - r * .45) { py = gy - r * .45; const l = hypot(1, k), nx = k / l, ny = -1 / l, vn = vx * nx + vy * ny, tx = 1 / l, ty = k / l, vt = (vx * tx + vy * ty) * .975; if (vn < 0) { const b = vn < -mh * .12 ? -vn * lerp(.26, .46, q()) : 0; vx = tx * vt + nx * b; vy = ty * vt + ny * b; } w = vt / r * .6; still = abs(vt) < mh * .03 && abs(k) < .7 ? still + 1 : 0; }
+      } return path;
+    };
+    const line = (pts, r, rough) => { let a = pts; for (let k = 0, q = rough; k < 4; k++, q *= .52) a = a.flatMap((p, i) => i < a.length - 1 ? [p, [(p[0] + a[i + 1][0]) / 2, (p[1] + a[i + 1][1]) / 2 + (r() - .5) * q]] : [p]); return a; }, ridge = (x, a) => { x.beginPath(); a.forEach(p => x.lineTo(...p)); x.lineTo(a[a.length - 1][0], mh + PAD); x.lineTo(a[0][0], mh + PAD); x.fill(); };
     return { g, get hy() { return hy; }, get cx() { return cx; }, size(w, h) {
       g.clear(); W = w; H = h; tall = w < h * .8; cx = w * (tall ? .5 : .69); hy = h * (tall ? .79 : .7); tw = tall ? W * .86 : W * .47; mw = tall ? W * 1.5 : W * .86; mh = H * (tall ? .44 : .62); doors = {}; const r0 = rng(3); stars = Array.from({ length: tall ? 34 : 70 }, () => [r0() * W, r0() * H * .6, lerp(.7, 2.1, r0())]);
-      const M = (c, k, seed, dx) => g.add(() => cut([0, 0, mw, mh], c, x => ridge(x, [[0, mh], [mw * .12, mh * .84], [mw * .22, mh * .8], [mw * .33, mh * (.52 + k)], [mw * .41, mh * (.44 + k)], [mw * (.5 + dx), mh * (.06 + k)], [mw * .57, mh * (.26 + k)], [mw * .64, mh * (.33 + k)], [mw * .75, mh * (.62 + k * .5)], [mw * .87, mh * .8], [mw, mh]], rng(seed), mh * .05), { seed, lift: 1.1, edge: 1.3 }));
+      const M = (c, k, seed, dx) => { const a = line([[0, mh], [mw * .12, mh * .84], [mw * .22, mh * .8], [mw * .33, mh * (.52 + k)], [mw * .41, mh * (.44 + k)], [mw * (.5 + dx), mh * (.06 + k)], [mw * .57, mh * (.26 + k)], [mw * .64, mh * (.33 + k)], [mw * .75, mh * (.62 + k * .5)], [mw * .87, mh * .8], [mw, mh]], rng(seed), mh * .05), im = g.add(() => cut([0, 0, mw, mh], c, x => ridge(x, a), { seed, lift: 1.1, edge: 1.3 })); im.line = a; return im; };
       S = { sky: g.add(() => cut([0, 0, W, H], NAVY[0], x => { x.fillRect(-PAD, -PAD, W + PAD * 2, H + PAD * 2); x.globalCompositeOperation = 'destination-out'; stars.forEach(([a, b, s]) => { x.beginPath(); x.arc(a, b, s, 0, TAU); x.fill(); }); }, { lift: .25 })), M: [M('#1E3259', 0, 4, 0), M('#1A2C4F', .2, 9, .035), M('#162645', .42, 14, -.05)] }; // the stars are pin pricks
+      // what breaks off: [how far along the ridge, how big, when], for each of the three sheets; then the chips that come with it
+      const rr = rng(23), big = mh * (tall ? .034 : .028), cuts = ['#3A5688', '#33507F', '#2C4672'].map((c, i) => [0, 1].map(n => { const r = big * [1.25, .8][n]; return { r, im: g.add(() => cut([-r * 1.1, -r * 1.1, r * 1.1, r * 1.1], c, x => shape(x, r, 5 + i * 7 + n), { seed: 3 + i * 2 + n, lift: .6, edge: 1, d: DPR })) }; }));
+      R = [[[.46, 0, .05], [.535, 1, .2], [.56, 0, .5], [.43, 1, .75], [.62, 1, 1.05]], [[.49, 1, .12], [.585, 0, .3], [.4, 0, .62], [.66, 1, .9]], [[.38, 1, .22], [.52, 0, .42], [.47, 1, .85], [.61, 0, 1.15]]].map((l, i) => { const L = S.M[i].line; return [...l.map(([u, n, d]) => ({ q: cuts[i][n], d, path: tumble(L, u, cuts[i][n].r, rr) })), ...Array.from({ length: tall ? 6 : 9 }, () => { const r = mh * lerp(.006, .012, rr()); return { c: ['#4A6796', '#3F5B8A', '#365080'][i], r, d: rr() * 1.3, seed: floor(rr() * 99), path: tumble(L, lerp(.36, .68, rr()), r, rr) }; })]; });
       const cw = mh * 1.02, chh = mh * .5; C = { cw, chh, back: CLOUD.map((c, i) => g.add(() => { const k = 1 - i * .155; return cut([-cw * .62, -chh * .72, cw * .62, chh * .6], c, x => billow(x, [0, .02, -.02, .015, 0, 0][i] * cw, i * chh * .035, cw * k, chh * k, 21 + i * 5, 15 - i), { seed: i, lift: .8, edge: 1.2, rim: i > 3 ? .5 : .8, d: 1.2 }); })), front: [['#35507E', .62, .19, 41, -.2, .19], ['#2B4672', .74, .2, 47, .14, .25]].map(([c, a, b, s, dx, dy]) => ({ dx: dx * mh, dy: dy * mh, im: g.add(() => cut([-mh * a * .62, -mh * b * .8, mh * a * .62, mh * b * .75], c, x => billow(x, 0, 0, mh * a, mh * b, s, 12), { seed: s, lift: 1.2, edge: 1.2 })) })) };
       const top = H * .02, bot = 0, pw = tw * .3; S.pillar = [CLOUD[0], CLOUD[1], CLOUD[2], CLOUD[3], CLOUD[4], CLOUD[5]].map((c, i) => g.add(() => cut([-pw * .9, -H * .56, pw * .9, 30], c, x => column(x, 0, -H * lerp(tall ? .3 : .46, tall ? .19 : .3, i / 5), -2, pw * (1 - i * .155), 61 + i * 3), { seed: i, lift: .7, edge: 1.1, rim: i > 3 ? .5 : .8, d: 1.2 }))); void top; void bot;
       const tent = (x, px, py, z, door) => { x.beginPath(); x.moveTo(px - z * 1.2, py); x.quadraticCurveTo(px - z * .4, py - z * .42, px - z * .06, py - z); x.lineTo(px + z * .06, py - z); x.quadraticCurveTo(px + z * .4, py - z * .42, px + z * 1.2, py); x.fill(); if (door) { x.save(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.moveTo(px - z * .1, py + 1); x.lineTo(px, py - z * .52); x.lineTo(px + z * .1, py + 1); x.fill(); x.restore(); } };
@@ -143,7 +158,13 @@
       x.fillStyle = NAVY[0]; x.fillRect(-W, -H, W * 3, H * 3); if (S.sky()) { LIGHT(x, 0, 0, W, H, mx, top, max(W, H) * 1.6, .9); lay(x, S.sky()); } const cy = lerp(-H * .3, top + h2 * .015, down);
       // the cloud on the mountain, its heart burning (Exodus 19:18)
       if (glory < 1) glow(x, mx, cy, h2 * .9, '#F0A248', .55 * hot);
-      S.M.forEach((m, i) => { lay(x, m(), mx - mw / 2, base - mh + i * H * .012, k, mw / 2, mh); if (hot > 0) { x.save(); x.globalCompositeOperation = 'lighter'; glow(x, mx, top + h2 * (.04 + i * .16), h2 * [.42, .3, .2][i], '#D9822F', [.46, .3, .16][i] * hot * beat); x.restore(); } });
+      if (down < .3) { armed = 2; q1 = q2 = -99; } else if (!reduce && armed && [...S.M, ...C.back, ...R.flat().filter(o => o.q).map(o => o.q.im)].filter(f => !f()).length === 0) { if (armed > 1 && down > .4) { armed = 1; if (pan < .5) q1 = t, lively = t + 4.2, rush = 0; } if (armed > 0 && down > .88) { armed = 0; if (pan < .5) q2 = t, lively = t + 5.5, rush = 0; else q2 = -50; } }
+      const q = mh * .0125 * max(.5 * quake(t - q1), quake(t - q2));
+      S.M.forEach((m, i) => {
+        const jx = q ? q * (.6 * sin(t * 61 + i * 2.1) + .4 * sin(t * 43 + i * 5)) : 0, jy = q ? q * .6 * (.6 * sin(t * 53 + i * 3.7) + .4 * sin(t * 71 + i)) : 0;
+        lay(x, m(), mx - mw / 2 + jx, base - mh + i * H * .012 + jy, k, mw / 2, mh);
+        R[i].forEach(o => { const s = t - q2 - o.d; if (q2 === -99 || s < 0) return; const n = min(floor(s * 60), o.path.length / 3 - 1) * 3, im = o.q && o.q.im(); if (o.q && !im) return; x.save(); x.translate(mx + (o.path[n] - mw / 2) * k + jx, base + (o.path[n + 1] - mh) * k + i * H * .012 + jy); x.scale(k, k); x.rotate(o.path[n + 2]); if (im) lay(x, im, 0, 0, 1, 0, 0); else { x.fillStyle = o.c; shape(x, o.r, o.seed); } x.restore(); });
+        if (hot > 0) { x.save(); x.globalCompositeOperation = 'lighter'; glow(x, mx, top + h2 * (.04 + i * .16), h2 * [.42, .3, .2][i], '#D9822F', [.46, .3, .16][i] * hot * beat); x.restore(); } });
       if (glory < 1) { C.back.forEach((im, i) => { const s = k * (i > 3 ? beat : 1), a = i > 2 ? hot : 1 - glory; if (a <= 0) return; x.globalAlpha = a; lay(x, im(), mx + sin(t * .22 + i * 1.3) * (5 - i), cy + sin(t * .3 + i) * 2 - i * 1.5, s, 0, 0); }); x.globalAlpha = 1; x.save(); x.globalCompositeOperation = 'lighter'; glow(x, mx, cy, h2 * .34 * beat, '#FFB95A', .5 * hot); x.restore(); }
       if (glory < 1) { x.globalAlpha = (1 - glory) * clamp(down * 1.4 - .3); C.front.forEach((c, i) => lay(x, c.im(), mx + c.dx * k + sin(t * .2 + i * 2) * 7 + (1 - down) * W * (i ? .3 : -.3), top + c.dy * k, k, 0, 0)); x.globalAlpha = 1; }
       if (rise > 0) {
@@ -151,8 +172,8 @@
         layer(0);
         if (raised > 0) {
           const dy = (1 - pop(raised, 0, 1)) * H * .3, fy = hy + H * .03 + dy, fh = tw * .13, ty = fy - fh * .8 - tw * .155; x.save(); x.beginPath(); x.rect(-W, -H, W * 3, H + fy + 6); x.clip();
-          // the cloud leaves the mountain and stands over the tent, night blue outside, fire at its heart (Exodus 40:38)
-          if (glory > 0) { const oy = lerp(cy - ty, 0, ease(glory, 0, .8)); glow(x, cx, ty - H * .16 + oy, H * .42, '#F0A248', .6 * glory); S.pillar.forEach((im, i) => { const u = ease(glory, i * .09, .5 + i * .1); if (u <= 0) return; x.globalAlpha = u; lay(x, im(), cx + sin(t * .24 + i * 1.4) * (6 - i), ty + 10 + oy + (1 - u) * -H * .06, lerp(.7, 1, u) * (i > 3 ? beat : 1), 0, 0); }); x.globalAlpha = 1; x.save(); x.globalCompositeOperation = 'lighter'; glow(x, cx, ty - H * .1, H * .2 * beat, '#FFB95A', .42 * glory); x.restore(); }
+          // the cloud leaves the mountain and stands over the tent, night blue outside, fire at its heart (Exodus 40:38). Every sheet only drifts slowly sideways
+          if (glory > 0) { const oy = lerp(cy - ty, 0, ease(glory, 0, .8)); glow(x, cx, ty - H * .16 + oy, H * .42, '#F0A248', .6 * glory); S.pillar.forEach((im, i) => { const u = ease(glory, i * .09, .5 + i * .1); if (u <= 0) return; x.globalAlpha = u; lay(x, im(), cx + sin(t * .24 + i * 1.4) * max(3, 6 - i), ty + 10 + oy + (1 - u) * -H * .06, lerp(.7, 1, u), 0, 0); }); x.globalAlpha = 1; x.save(); x.globalCompositeOperation = 'lighter'; glow(x, cx, ty - H * .1, H * .2, '#FFB95A', .42 * glory); x.restore(); }
           lay(x, S.tab(), cx - tw * .21, fy - fh * .8 - tw * .16); if (S.fence()) x.fillStyle = mix('#22304C', '#FFE0A0', lerp(.1, 1, glory)), x.fillRect(cx - tw / 2 + 3, fy - fh * .92, tw - 6, fh * .92); if (glory > 0) glow(x, cx, fy - fh * .4, tw * .5, '#FFF6DC', .7 * glory);
           lay(x, S.fence(), cx - tw / 2, fy - fh); S.gate.forEach(q => lay(x, q(), cx - tw * .2, fy - fh)); x.save(); x.globalCompositeOperation = 'lighter'; glow(x, cx, fy - fh * .4, tw * .62, '#E8953C', .36 * glory); x.restore(); x.restore();
         }
@@ -255,7 +276,7 @@
         M.size(w, h); gP.forEach(g => g.clear()); gP.length = 0; gV.clear(); W = w; H = h; tall = w < h * .8;
         P = KEYS.map((k, i) => { const g = stack(); gP.push(g); const [ratio, path] = PIECE[k], bh = tall ? min(H * .345, W * .8 / ratio) : min(H * .66, W * .4 / ratio), bw = bh * ratio, bx = W * (tall ? .5 : .7) - bw / 2, by = tall ? H * .88 - bh : H * .49 - bh / 2; return { box: [bx, by, bw, bh], im: g.add(() => cut([0, 0, W, H], INKS[i], x => { x.fillRect(-PAD, -PAD, W + PAD * 2, H + PAD * 2); x.save(); x.globalCompositeOperation = 'destination-out'; x.translate(bx, by); path(x, bw, bh); x.restore(); }, { seed: 3 + i, lift: 1.1, dark: .95, edge: 1.4 })) }; });
         const n = tall ? 10 : 22, VC = ['#2A3A74', '#3D2F6B', '#5E2A50'], cx = W / 2, r = rng(7); let a = 0, b = 0; const jag = Array.from({ length: 220 }, () => { b = b * .97 + (r() - .5) * 5; a = a * .5 + (r() - .5) * 5; return a + b; }), J = y => { const i = clamp(y / H, 0, .999) * 218, q = floor(i); return lerp(jag[q], jag[q + 1], i - q); };
-        const strips = q => x => { for (let i = -1; i <= n; i++) if (((i % 3) + 3) % 3 === q) x.fillRect(i / n * W - 1.5, -PAD, W / n + 3, H + PAD * 2); }, half = (s, ragged) => { const p2 = new Path2D(); p2.moveTo(s < 0 ? -PAD * 2 : W + PAD * 2, -PAD * 2); for (let y = -PAD * 2; y <= H + PAD * 2; y += H / 160) p2.lineTo(cx + J(y) + (ragged ? -s * (5 + 5 * abs(sin(y * .21) + sin(y * .083))) : 0), y); p2.lineTo(s < 0 ? -PAD * 2 : W + PAD * 2, H + PAD * 2); p2.closePath(); return p2; };
+        const strips = q => x => { for (let i = -1; i <= n; i++) if (((i % 3) + 3) % 3 === q) x.fillRect(i / n * W - 1.5, -PAD, W / n + 3, H + PAD * 2); }, half = (s, ragged) => { const p2 = new Path2D(), out = y => clamp(max(cy - y, y - cy - ch) / 34); /* the rip runs straight through the open cross, so no torn edge is ever left inside it */ p2.moveTo(s < 0 ? -PAD * 2 : W + PAD * 2, -PAD * 2); for (let y = -PAD * 2; y <= H + PAD * 2; y += H / 160) p2.lineTo(cx + (J(y) + (ragged ? -s * (5 + 5 * abs(sin(y * .21) + sin(y * .083))) : 0)) * out(y), y); p2.lineTo(s < 0 ? -PAD * 2 : W + PAD * 2, H + PAD * 2); p2.closePath(); return p2; };
         // the veil: strips of blue, purple and scarlet (Exodus 26:31), flattened into one sheet
         const cloth = (hole, side) => gV.add(() => { const L = [0, 1, 2].map(q => cut([0, 0, W, H], VC[q], x => { strips(q)(x); if (side) { x.globalCompositeOperation = 'destination-in'; x.fill(side); } if (hole) { x.globalCompositeOperation = 'destination-out'; hole(x); } }, { seed: q * 3, rim: .5, lift: .34, dark: .6, edge: 1.2 })), c = sheet(W + PAD * 2, H + PAD * 2, x => L.forEach(l => x.drawImage(l.c, 0, 0, l.w, l.h)), min(DPR, innerWidth < 700 ? 1.5 : 1.25)), v = { c, x: -PAD, y: -PAD, w: L[0].w, h: L[0].h }; L.forEach(l => drop(l.c)); const deep = sheet(v.w, v.h, x => { shade(x, c, v.w, v.h, 1, .9); x.drawImage(c, 0, 0, v.w, v.h); }, c.width / v.w); drop(c); v.c = deep; return v; });
         const as = min(W * .8, H * (tall ? .4 : .5)), ax = cx - as / 2, ay = H * (tall ? .53 : .36), S2 = min(H * .5, W * .44), wy = H * (tall ? .4 : .36), wings = x => { x.lineCap = 'round'; [-1, 1].forEach(s => { for (let l = 0; l < 2; l++) for (let f = 0; f < 9; f++) { const q = f / 8, bx = cx + s * S2 * (.24 + l * .04), by = wy + S2 * (.16 + l * .1), an = lerp(-1.2, .3, q) - l * .06, L = S2 * lerp(.9, .5, q) * (1 - l * .28), ex = bx + s * cos(an) * L, ey = by + sin(an) * L, w2 = max(3, S2 * .012); x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo(bx + s * cos(an - .3) * L * .6, by + sin(an - .3) * L * .6, ex, ey); x.quadraticCurveTo(bx + s * cos(an - .3) * L * .6 + s * w2 * .4, by + sin(an - .3) * L * .6 + w2 * 1.7, bx, by); x.fill(); } }); }; // the cherubim in the veil: only their wings
@@ -341,7 +362,7 @@
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1500 }) : f => setTimeout(f, 60);
   let busy = 0, rush = 0; const kick = now => { if (now) rush = 1; if (jobs.length && (!busy || now)) { if (busy) return; busy = 1; now ? setTimeout(prep, 4) : idle(prep); } };
   const fresh = () => { seen.forEach(s => { s.last = -9; }); wake(); }; // a sheet is ready: draw again with it
-  const prep = () => { const s = live.find(l => !l.w && l.host.clientWidth); if (s) { fit(s); return idle(prep); } const j = jobs.shift(); if (j) { j(); if (!jobs.length) rush = 0; rush ? setTimeout(prep, 4) : idle(prep); } else busy = 0; };
+  const prep = () => { const s = live.find(l => !l.w && l.host.clientWidth); if (s) { fit(s); return idle(prep); } if (!rush && performance.now() / 1000 < lively) return setTimeout(prep, 150); const j = jobs.shift(); if (j) { j(); if (!jobs.length) rush = 0; rush ? setTimeout(prep, 4) : idle(prep); } else busy = 0; };
   busy = 1; if (document.readyState === 'complete') idle(prep); else addEventListener('load', () => idle(prep), { once: true });
 
   let raf = 0, tick = 0, stir = 0;
@@ -349,10 +370,10 @@
   const frame = now => {
     raf = 0; let any = false, went = false; const t = reduce ? 3 : now / 1000;
     seen.forEach(s => {
-      fit(s); if (!s.w) return; const r = s.act.getBoundingClientRect(), vh = s.pinned ? s.stage.offsetHeight : innerHeight;
+      fit(s); if (!s.w) return; if (reduce) { const b = s.host.getBoundingClientRect(); if (b.bottom < innerHeight * -.3 || b.top > innerHeight * 1.3) return; } /* still pictures share their paper, so only those on screen may ask for it */ const r = s.act.getBoundingClientRect(), vh = s.pinned ? s.stage.offsetHeight : innerHeight;
       const p = reduce ? s.still : s.pinned ? -r.top / (r.height - vh) : clamp((vh - s.host.getBoundingClientRect().top) / (vh * .9)), moved = abs(p - s.last) > .00002;
       any = true; if (s.pinned) { words(s, p); s.bars && s.bars(p, r); }
-      if (moved) stir = now; if (!moved && (reduce || now - (s.drew || 0) < (now - stir < 4000 ? 30 : 62))) return; s.drew = now; // standing still: a slow flicker is plenty, and kinder to a battery
+      if (moved) stir = now; if (!moved && (reduce || now - (s.drew || 0) < (t < lively ? 0 : now - stir < 4000 ? 30 : 62))) return; s.drew = now; // standing still: a slow flicker is plenty, and kinder to a battery
       went = went || moved; s.last = p; s.scene.draw(s.x, s.pinned ? clamp(p, -.2, 1) : p, t);
       if (s.edge && s.act.sky) { s.edge.style.backgroundColor = s.act.sky; s.edge.style.transform = `translate3d(0,${(clamp(-r.top, 0, r.height - vh) - vh * .5).toFixed(1)}px,0)`; }
     });
