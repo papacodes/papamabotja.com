@@ -30,7 +30,7 @@ d.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'){i.cl
 <link rel="preload" as="image" href="assets/hero-crop.webp" imagesrcset="assets/hero-crop-800.webp 800w, assets/hero-crop.webp 1300w" imagesizes="100vw">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic.woff2" crossorigin>
 <link rel="stylesheet" href="flow.css?v=5">
-<link rel="stylesheet" href="story.css?v=25">
+<link rel="stylesheet" href="story.css?v=26">
 <script src="flow.js?v=21" defer></script>
 <script src="story.js?v=25" defer></script>
 <style>
@@ -720,7 +720,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
         <a class="dv-btn" href="https://play.google.com/store/apps/details?id=com.adakindigital.davar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.6-9.7zm10.8 8.5 2.8-2.8L6.9 1.6zm0 2.4L6.9 22.4l11.3-6.4zm4.1-4.5-2.9 3.3 2.9 3.3 1.9-1.1c1-.6 1-1.8 0-2.4z"/></svg> Get it free on Google Play <i>→</i></a>
         <a class="dv-link" href="https://davarapp.co.za" target="_blank" rel="noopener">On iPhone or a computer? Use it on the web</a>
       </div>
-      <p class="dv-src rv" style="--d:4">Every scripture on this page is from the King James Version in Davar. Tap any reference to read it there.</p>
+      <p class="dv-src rv" style="--d:4">Every scripture on this page is from the King James Version in Davar. Tap any Scripture to open it there.</p>
     </div>
     <div class="dv-phones" data-reveal data-scrub="1.15 .58" aria-label="Screens from the Davar app">
       <figure class="phone scholar" data-parallax=".10"><img style="--lq:url(data:image/jpeg;base64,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);" data-lq="davar-scholar" src="assets/davar-scholar.webp" width="640" height="1407" loading="lazy" decoding="async" alt="Davar's Scholar screen, with past conversations across the Bible"></figure>
@@ -742,7 +742,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
   <section class="about-kjv" id="scripture" aria-labelledby="kjv-h">
     <h2 id="kjv-h" class="rv">About the Scriptures here</h2>
     <div class="kjv-grid rv" style="--d:1">
-      <div><h3>Which Bible</h3><p>Scripture is quoted from the King James Version (KJV), also called the Authorized Version, as it appears in Davar. “…” shows where a quote starts partway through a verse. In the United Kingdom, rights in the Authorized Version are vested in the Crown.</p></div>
+      <div><h3>Which Bible</h3><p>Scripture is quoted from the King James Version (KJV), also called the Authorized Version, as it appears in Davar. Tap any of them to open it there. “…” shows where a quote starts partway through a verse. In the United Kingdom, rights in the Authorized Version are vested in the Crown.</p></div>
       <div><h3>Small letters</h3><p>The KJV writes “he”, “his” and “him” in small letters, even for God. I've kept it exactly as it's written. In my own words, I use capitals to honour Him.</p></div>
       <div><h3>My own words</h3><p>Everything that isn't marked as Scripture is my teaching and commentary. Test it against the Bible, and read each verse in its full chapter.</p></div>
     </div>
@@ -771,7 +771,7 @@ footer .nm { font-weight: 600; font-size: 12px; letter-spacing: .34em; text-tran
   <svg class="whose-pm" viewBox="0 0 1927 771" aria-hidden="true"><use href="#pm"/></svg>
   <h2 id="whose-h">These words are mine.</h2>
   <p>Wherever you see my mark, and in plain letters like these, it's me explaining.</p>
-  <div class="page"><blockquote class="vs">“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote><cite class="mono-lbl">Psalm 119:105 · KJV</cite></div>
+  <div class="page"><blockquote class="vs">“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote><cite class="mono-lbl"><a class="in-davar" href="https://davarapp.co.za/verse/Psalms/119/105" target="_blank" rel="noopener" title="Read Psalm 119:105 in Davar"><img src="assets/davar-icon.webp" width="18" height="18" alt="" loading="lazy">Psalm 119:105 · KJV</a></cite></div>
   <p>Scripture always sits on its own page like this, word for word. I keep the two apart so you never mistake what I say for the Word of God.</p>
   <p>The King James Version writes “he” and “his” in small letters, even for God. I've kept it exactly as it's written.</p>
   <div class="leave-acts"><button type="button" data-whose-close>Got it</button></div>
