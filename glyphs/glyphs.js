@@ -11,6 +11,11 @@
       core: { name: "The Holy Spirit's light", at: 'a small seed in the root' },
       lore: 'It starts as one plain stone. The Holy Spirit enters it as a very faint light, and that light is where the growth comes from. As the points grow, the light grows brighter, until it shines: "Ye are the light of the world" (Matthew 5:14). The light is His, not the stone\'s (2 Corinthians 4:7).',
       stages: 'v: 0 the root with a faint light, 1 fully grown and bright',
+      plan: { rooms: ['Point 1', 'Point 2', 'Point 3', 'Point 4', 'Point 5', 'Point 6', 'Point 7', 'Point 8', 'The root'], codes: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'ROOT'], levels: [
+        { id: 'root', name: 'Foundation', say: "The root, with the Spirit's light in it", rows: [8], fixed: true },
+        { id: 'down', name: 'Lower ground', say: 'The two points that grow down', rows: [6, 7] },
+        { id: 'low', name: 'Level 1', say: 'The short points', rows: [1, 2, 3, 5] },
+        { id: 'high', name: 'Level 2', say: 'The tall points', rows: [0, 4] }] },
       footer: { rest: .4, full: 1, up: 1.4 }, // before anyone comes near: a few faint points
       smoke: { rest: .20, awake: 2.4 } }, // the main thing on the site: the only glyph that smokes hard when chosen
     { id: 'ai', name: 'AI workflow', colour: '#05E05C', form: 'Six cubes grown through each other, like green fluorite',
@@ -18,18 +23,35 @@
       lore: 'Without the AI the glyph is powerless: one dull cube, a new chat that starts from zero. Context wakes it, then Memory, Standards, Rituals, Skills and Agents each grow another cube around it.',
       stages: 'v: 0 one dull cube, 1 Context, 2 Memory, 3 Standards, 4 Rituals, 5 Skills, 6 Agents, 7 awake',
       layers: ['Context', 'Memory', 'Standards', 'Rituals', 'Skills', 'Agents'],
+      plan: { rooms: ['Context', 'Memory', 'Standards', 'Rituals', 'Skills', 'Agents'], levels: [
+        { id: 'core', name: 'Foundation', say: 'The core: the AI itself, in one bare cube', rows: [], fixed: true },
+        { id: 'context', name: 'Level 1', say: 'Context: one page it reads first', rows: [0], off: .62 },
+        { id: 'memory', name: 'Level 2', say: 'Memory: what it keeps', rows: [1] },
+        { id: 'standards', name: 'Level 3', say: 'Standards: your taste and rules', rows: [2] },
+        { id: 'rituals', name: 'Level 4', say: 'Rituals: every session closed properly', rows: [3] },
+        { id: 'skills', name: 'Level 5', say: 'Skills: repeat work in one command', rows: [4] },
+        { id: 'agents', name: 'Level 6', say: 'Agents: work while you are away', rows: [5] }] },
       footer: { rest: 1.3, full: 6.4, up: 2.1 }, // at rest the AI and Context: one lit cube. Near: the layers pop up one by one
       smoke: { rest: .12, awake: .42 } },
     { id: 'resume', name: 'Résumé', colour: '#FF2A3D', form: 'A flower of 18 thin blades, an invented form',
       core: { name: 'Passion for coding', at: 'the centre of the bud' },
       lore: 'Ten years of coding grew out of one passion. It starts as a closed bud and opens from the outside in, year by year; the passion at its centre shows once it is open.',
       stages: 'v: 0 a closed bud, 1 fully open; awake: 0 to 1',
+      plan: { rooms: [...Array(8)].map((_, i) => 'Outer blade ' + (i + 1)).concat([...Array(6)].map((_, i) => 'Middle blade ' + (i + 1)), [...Array(4)].map((_, i) => 'Inner blade ' + (i + 1))), codes: [...Array(8)].map((_, i) => 'O' + (i + 1)).concat([...Array(6)].map((_, i) => 'M' + (i + 1)), [...Array(4)].map((_, i) => 'I' + (i + 1))), up: 'z', levels: [
+        { id: 'bud', name: 'Foundation', say: 'The closed bud, with the passion at its centre', rows: [], fixed: true },
+        { id: 'outer', name: 'Level 1', say: 'The outer ring: the first years', rows: [0, 1, 2, 3, 4, 5, 6, 7] },
+        { id: 'middle', name: 'Level 2', say: 'The middle ring: the years between', rows: [8, 9, 10, 11, 12, 13] },
+        { id: 'inner', name: 'Level 3', say: 'The inner ring: the recent years', rows: [14, 15, 16, 17] }] },
       footer: { rest: .12, full: 1, up: 1.8 }, // at rest a bud; near: it opens from the outside in
       smoke: { rest: .12, awake: .42 } },
     { id: 'davar', name: 'Davar', colour: '#FF5A1F', form: 'One rounded, many-sided stone, like garnet',
       core: { name: 'The Word', at: 'deep in the rough rock' },
       lore: 'Rough, dark rock while it is only a classroom idea. The idea shapes it, and it lights up when the idea turns to Scripture.',
       stages: 'v: 0 rough rock, 1 to 3 the idea shapes it, 4 it turns to Scripture, 5 finished, 6 awake',
+      plan: { rooms: ['The stone'], exclusive: true, levels: [ // one stone in three phases: only one shows at a time
+        { id: 'rock', name: 'Foundation', say: 'Rough rock: a classroom idea', rows: [0], at: .06, fixed: true },
+        { id: 'shaped', name: 'Phase 2', say: 'The idea shapes it', rows: [0], at: .4 },
+        { id: 'word', name: 'Phase 3', say: 'It turns to Scripture', rows: [0], at: 1 }] },
       footer: { rest: 1.2, full: 5.4, up: 1.9 }, // at rest rough rock; near: it takes shape and lights when it turns to Scripture
       smoke: { rest: .12, awake: .42 } },
   ];
@@ -111,7 +133,18 @@
       g.open = ease(c01(v / .8)); g.lum = .35 + .65 * ease(c01(v)); g.th = .5 * awake; }
   }
 
-  const api = { GLYPHS, COL, HEART, GAIN, FIT, SCENE_SMOKE, CORE_GOLD, rows, range, dt, cross, nm, coreAt, shape };
+  /* ---------- Plans: a glyph built up level by level, like a house. on = the ids of the levels that are built ---------- */
+  function planState(kind, on) {
+    const P = GLYPHS[kind].plan, [r0] = range[kind], grow = rows.map(() => 1), has = new Set(on);
+    for (let r = r0; r < range[kind][1]; r++) grow[r] = 0;
+    let top = P.levels[0];
+    for (const L of P.levels) { const yes = L.fixed || has.has(L.id); if (P.exclusive) { if (yes) top = L; continue; } for (const i of L.rows) grow[r0 + i] = yes ? (L.at ?? 1) : (L.off ?? 0); }
+    if (P.exclusive) for (const i of top.rows) grow[r0 + i] = top.at ?? 1;
+    const opt = P.levels.filter(L => !L.fixed), built = P.exclusive ? P.levels.indexOf(top) / (P.levels.length - 1) : opt.filter(L => has.has(L.id)).length / opt.length;
+    return { grow, lum: .16 + .84 * built, open: kind === 2 ? .25 + .75 * built : 1, built };
+  }
+
+  const api = { planState, GLYPHS, COL, HEART, GAIN, FIT, SCENE_SMOKE, CORE_GOLD, rows, range, dt, cross, nm, coreAt, shape };
   root.Glyphs = Object.assign(root.Glyphs || {}, api);
   if (typeof module === 'object' && module.exports) module.exports = root.Glyphs;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

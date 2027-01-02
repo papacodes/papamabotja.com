@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan room · the glyphs</title>
+<!-- The plan room (2027-01-03): Papa's page for checking the glyphs as house plans. Not linked from the site.
+     Pick a glyph, build it up level by level, and see the live stone and its plan change together. Everything comes from glyphs/. -->
+<style>
+  :root { --ink: #0B0F17; --paper: #F6F3EC; --line: rgba(11,15,23,.14); --mono: ui-monospace, Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; margin: 0; } body { background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+  h1 { font: 600 13px var(--mono); letter-spacing: .22em; text-transform: uppercase; }
+  .tabs, .levels, .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: 500 14px system-ui, sans-serif; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+  button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button:disabled { opacity: .55; cursor: default; }
+  main { display: grid; grid-template-columns: minmax(300px, 30%) 1fr; min-height: calc(100vh - 77px); }
+  .live { position: sticky; top: 0; align-self: start; height: calc(100vh - 77px); isolation: isolate; background: #0B0F17; min-height: 420px; }
+  .live canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .live .cx-stone { z-index: 1; }
+  .live .say { position: absolute; left: 18px; right: 18px; bottom: 16px; color: #CFCABF; font: 13px var(--mono); letter-spacing: .04em; }
+  .side { padding: 18px 24px 40px; display: grid; gap: 16px; align-content: start; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .lbl { font: 600 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; opacity: .6; min-width: 64px; }
+  .sheet { background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: auto; }
+  .sheet svg { display: block; width: 100%; height: auto; min-width: 900px; }
+  .verdict { display: grid; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  textarea { width: 100%; min-height: 64px; font: 14px system-ui, sans-serif; padding: 10px; border: 1px solid var(--line); border-radius: 6px; }
+  .ok[aria-pressed=true] { background: #0B7A43; border-color: #0B7A43; } .no[aria-pressed=true] { background: #B8122B; border-color: #B8122B; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } .live { position: relative; height: 52vh; } }
+</style>
+<script src="../../glyphs/glyphs.js" defer></script><script src="../../glyphs/render.js" defer></script>
+<script src="../../glyphs/drawing.js" defer></script><script src="../../glyphs/plan.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Plan room · the glyphs</h1>
+  <div class="tabs" role="group" aria-label="Glyph"></div>
+</header>
+<main>
+  <div class="live" id="live"><p class="say" id="say"></p></div>
+  <div class="side">
+    <div class="row"><span class="lbl">Build</span><div class="levels" role="group" aria-label="Levels"></div></div>
+    <div class="row"><span class="lbl">Try</span><div class="acts">
+      <button type="button" data-do="bare">Foundation only</button><button type="button" data-do="all">Everything</button>
+      <button type="button" data-do="play" aria-pressed="false">Play: build it up</button><button type="button" data-do="shuffle">Surprise me</button>
+      <button type="button" data-do="save">Download this sheet</button></div></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="verdict">
+      <div class="row"><span class="lbl">Verdict</span><button type="button" class="ok" data-v="approve" aria-pressed="false">Approve</button><button type="button" class="no" data-v="rework" aria-pressed="false">Needs work</button></div>
+      <textarea id="note" placeholder="What to change on this glyph's plan (kept in this browser)"></textarea>
+      <div class="row"><button type="button" id="copy">Copy all my verdicts</button><span id="copied" class="lbl" style="opacity:.8"></span></div>
+    </div>
+  </div>
+</main>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const G = window.Glyphs, $ = s => document.querySelector(s), tabs = $('.tabs'), lv = $('.levels'), sheetEl = $('#sheet'), say = $('#say');
+  let kind = 1, on = [], newest = null, playing = 0, timer = 0;
+  const LS = 'plan-room-verdicts', verdicts = JSON.parse(localStorage.getItem(LS) || '{}');
+  const levels = () => G.GLYPHS[kind].plan.levels, opt = () => levels().filter(L => !L.fixed), excl = () => !!G.GLYPHS[kind].plan.exclusive;
+
+  /* the live stone: the same engine as the site, easing toward whatever is built */
+  const live = $('#live'), cur = G.rows.map(() => 0);
+  const E = G.engine(live, { floor: -600, sharp: 1.1, place: E => { E.st.forEach((g, i) => { g.ton = i === kind ? 1 : 0; g.ts = Math.min(E.w * .3, E.h * .26); g.tx = E.w / 2; g.ty = E.h * .55; }); } });
+  if (E) { E.scene = true; E.before = E => { const st = G.planState(kind, on), [r0, r1] = G.range[kind], g = E.st[kind];
+    for (let r = r0; r < r1; r++) { cur[r] += (st.grow[r] - cur[r]) * (G.still ? 1 : .07); E.grow[r] = cur[r]; }
+    g.lum += (st.lum - g.lum) * .07; g.open += (st.open - g.open) * .07; g.th = .25 + .35 * st.built; }; }
+
+  function draw() {
+    const P = G.GLYPHS[kind].plan;
+    lv.innerHTML = ''; levels().forEach(L => { const b = document.createElement('button'); b.type = 'button'; b.textContent = L.fixed ? 'Foundation · the core' : L.say.split(':')[0];
+      b.title = L.say; const yes = L.fixed || on.includes(L.id); b.setAttribute('aria-pressed', yes); b.disabled = !!L.fixed && !excl();
+      b.onclick = () => { stop(); if (excl()) on = L.fixed ? [] : [L.id]; else on = on.includes(L.id) ? on.filter(x => x !== L.id) : [...on, L.id]; newest = on.includes(L.id) ? L.id : null; draw(); }; lv.append(b); });
+    sheetEl.innerHTML = G.plan.sheet(kind, on, { newest });
+    const st = G.planState(kind, on), top = excl() ? (levels().find(L => on.includes(L.id)) || levels()[0]) : null;
+    say.textContent = G.GLYPHS[kind].name + ' · ' + (excl() ? top.say : on.length ? on.map(id => levels().find(L => L.id === id).say.split(':')[0]).join(' + ') : 'the core, bare') + ' · ' + Math.round(st.built * 100) + '% built';
+    const v = verdicts[kind] || {}; document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', v.v === b.dataset.v)); $('#note').value = v.note || '';
+    if (E) E.size();
+  }
+  G.GLYPHS.forEach((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = g.name; b.onclick = () => { stop(); kind = i; on = []; newest = null; tabs.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', j === i)); if (E) E.size(true); draw(); }; b.setAttribute('aria-pressed', i === kind); tabs.append(b); });
+
+  function stop() { playing = 0; clearTimeout(timer); $('[data-do=play]').setAttribute('aria-pressed', false); }
+  function step(i) { if (!playing) return; const O = opt(); if (i > O.length) { timer = setTimeout(() => { on = []; newest = null; draw(); step(0); }, 1800); return; }
+    if (i > 0) { on = excl() ? [O[i - 1].id] : O.slice(0, i).map(L => L.id); newest = O[i - 1].id; draw(); } timer = setTimeout(() => step(i + 1), 1600); }
+  document.querySelectorAll('[data-do]').forEach(b => b.onclick = () => {
+    const d = b.dataset.do;
+    if (d === 'play') { if (playing) return stop(); playing = 1; b.setAttribute('aria-pressed', true); on = []; newest = null; draw(); step(0); return; }
+    stop();
+    if (d === 'bare') { on = []; newest = null; }
+    if (d === 'all') { on = excl() ? [opt().at(-1).id] : opt().map(L => L.id); newest = null; }
+    if (d === 'shuffle') { on = excl() ? [opt()[Math.floor(Math.random() * opt().length)].id] : opt().filter(() => Math.random() > .5).map(L => L.id); newest = on.at(-1) || null; }
+    if (d === 'save') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([G.plan.sheet(kind, on, { newest })], { type: 'image/svg+xml' })); a.download = `plan-${G.GLYPHS[kind].id}-${on.join('-') || 'bare'}.svg`; a.click(); return; }
+    draw();
+  });
+  const keep = () => localStorage.setItem(LS, JSON.stringify(verdicts));
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const v = verdicts[kind] = verdicts[kind] || {}; v.v = v.v === b.dataset.v ? null : b.dataset.v; keep(); draw(); });
+  $('#note').oninput = e => { (verdicts[kind] = verdicts[kind] || {}).note = e.target.value; keep(); };
+  $('#copy').onclick = () => { const t = G.GLYPHS.map((g, i) => { const v = verdicts[i] || {}; return `${g.name}: ${v.v === 'approve' ? 'APPROVED' : v.v === 'rework' ? 'NEEDS WORK' : 'not checked'}${v.note ? ' · ' + v.note : ''}`; }).join('\n');
+    navigator.clipboard.writeText(t).then(() => { $('#copied').textContent = 'Copied. Paste it to Claude.'; setTimeout(() => $('#copied').textContent = '', 3000); }); };
+  draw();
+});
+</script>
+</body>
+</html>

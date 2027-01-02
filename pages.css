@@ -140,9 +140,3 @@ h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; }
 }
 .credit-band .wrap { padding-left: var(--gut-l); padding-right: var(--gut-r); }
 
-/* ---------- .sheet: the page's glyph as its full blueprint (assets/blueprint-<glyph>-anatomy.svg), drawn in the page's colour ---------- */
-.sheet-scroll { margin-top: clamp(32px, 4vw, 52px); }
-.sheet-fig { display: block; aspect-ratio: 2400 / 1500; background: var(--wd); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; transition: background .3s; }
-.sheet-fig:hover { background: var(--navy); }
-.sheet-open { display: inline-block; margin-top: 18px; color: var(--wd); text-decoration: none; padding: 10px 0; } .sheet-open:hover { text-decoration: underline; }
-@media (max-width: 760px) { .sheet-scroll { overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: thin; } .sheet-fig { width: 920px; } }
