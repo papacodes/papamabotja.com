@@ -35,14 +35,14 @@
       smoke: { rest: .12, awake: .42 } },
     { id: 'resume', name: 'Résumé', colour: '#FF2A3D', form: 'A flower of 18 thin blades, an invented form',
       core: { name: 'Passion for coding', at: 'the centre of the bud' },
-      lore: 'Ten years of coding grew out of one passion. It starts as a closed bud and opens from the outside in, year by year; the passion at its centre shows once it is open.',
+      lore: 'Ten years of coding grew out of one passion. It starts as a closed bud with the passion at its centre. The first years grew the small inner ring, a little flower; each ring after it is wider, so the biggest moves are the outer ring, the recent years.',
       stages: 'v: 0 a closed bud, 1 fully open; awake: 0 to 1',
       plan: { rooms: [...Array(8)].map((_, i) => 'Outer blade ' + (i + 1)).concat([...Array(6)].map((_, i) => 'Middle blade ' + (i + 1)), [...Array(4)].map((_, i) => 'Inner blade ' + (i + 1))), codes: [...Array(8)].map((_, i) => 'O' + (i + 1)).concat([...Array(6)].map((_, i) => 'M' + (i + 1)), [...Array(4)].map((_, i) => 'I' + (i + 1))), up: 'z', levels: [
         { id: 'bud', name: 'Foundation', say: 'The closed bud, with the passion at its centre', rows: [], fixed: true },
-        { id: 'outer', name: 'Level 1', say: 'The outer ring: the first years', rows: [0, 1, 2, 3, 4, 5, 6, 7] },
+        { id: 'inner', name: 'Level 1', say: 'The inner ring: the first years', rows: [14, 15, 16, 17] },
         { id: 'middle', name: 'Level 2', say: 'The middle ring: the years between', rows: [8, 9, 10, 11, 12, 13] },
-        { id: 'inner', name: 'Level 3', say: 'The inner ring: the recent years', rows: [14, 15, 16, 17] }] },
-      footer: { rest: .12, full: 1, up: 1.8 }, // at rest a bud; near: it opens from the outside in
+        { id: 'outer', name: 'Level 3', say: 'The outer ring: the recent years', rows: [0, 1, 2, 3, 4, 5, 6, 7] }] },
+      footer: { rest: .12, full: 1, up: 1.8 }, // at rest a bud with its first small ring; near: it grows out, ring by ring, to the wide recent years
       smoke: { rest: .12, awake: .42 } },
     { id: 'davar', name: 'Davar', colour: '#FF5A1F', form: 'One rounded, many-sided stone, like garnet',
       core: { name: 'The Word', at: 'deep in the rough rock' },
@@ -129,7 +129,8 @@
     if (kind === 0) { grow[r1 - 1] = 1; for (let i = 0; i < r1 - 1 - r0; i++) grow[r0 + i] = ease(c01((v - i * .06) / .58)); g.lum = .1 + .9 * v; }
     else if (kind === 1) { const at = k => ease(c01((v - k + .45) / .75)); grow[r0] = .62 + .38 * at(1); g.lum = .12 + .5 * at(1) + .076 * (at(2) + at(3) + at(4) + at(5) + at(6)); g.th = .55 * at(7); for (let i = 1; r0 + i < r1; i++) grow[r0 + i] = at(1 + i); }
     else if (kind === 3) { const at = k => ease(c01((v - k + .5) / .8)); grow[r0] = .12 * at(1) + .14 * at(2) + .14 * at(3) + .45 * at(4) + .15 * at(5); g.lum = .14 + .05 * (at(1) + at(2) + at(3)) + .5 * at(4) + .21 * at(5); g.th = .5 * at(6); }
-    else { for (let r = r0; r < r1; r++) { const i = r - r0, [s, l] = i < 8 ? [.02 + (i % 4) * .06, .42] : i < 14 ? [.3 + (i % 3) * .07, .4] : [.56 + (i % 2) * .06, .38]; grow[r] = ease(c01((v - s) / l)); }
+    else { // the flower grows from the centre out: inner ring (first years), then middle, then outer (recent years)
+      for (let r = r0; r < r1; r++) { const i = r - r0, [s, l] = i >= 14 ? [.02 + (i % 2) * .06, .38] : i >= 8 ? [.28 + (i % 3) * .07, .4] : [.52 + (i % 4) * .06, .3]; grow[r] = ease(c01((v - s) / l)); }
       g.open = ease(c01(v / .8)); g.lum = .35 + .65 * ease(c01(v)); g.th = .5 * awake; }
   }
 

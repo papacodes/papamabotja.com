@@ -36,7 +36,8 @@
 
   function sheet(kind, on, opts = {}) {
     const P = GLYPHS[kind].plan, Gl = GLYPHS[kind], st = planState(kind, on), grow = st.grow, [r0] = range[kind];
-    const newest = opts.newest ?? null, W = 2400, H = 1500;
+    const newest = opts.newest ?? null, // opts.clear: no paper, no white label boxes, no big title or footnote (for behind page text)
+      W = 2400, H = 1500;
     const zUp = P.up === 'z'; // the flower faces forward: its plan looks into its face, its elevation shows it side on
     const TOP = zUp ? m3(rx(-.08), ry(0)) : m3(rx(Math.PI / 2), ry(YAW[kind])), FRONT = zUp ? m3(rx(-Math.PI / 2), ry(0)) : ry(YAW[kind]);
     const full = planState(kind, P.levels.map(L => L.id)).grow, all = parts(kind, full, TOP).flatMap(p => p.H);
@@ -48,7 +49,7 @@
 
     /* header */
     const lvOn = P.levels.filter(isOn);
-    b += txt(60, 74, 'PLAN SET · ' + Gl.name.toUpperCase(), 'lbl') + txt(60, 128, opts.title || (P.exclusive ? lvOn.at(-1).say : lvOn.length === 1 ? 'The foundation only: the core, bare' : lvOn.length === P.levels.length ? 'Fully built: every level' : lvOn.length > 3 ? 'Foundation + ' + (lvOn.length - 1) + ' levels' : lvOn.slice(1).map(L => P.rooms[L.rows[0]] ? L.say.split(':')[0] : L.name).join(' + ')), 'title');
+    b += txt(60, 74, 'PLAN SET · ' + Gl.name.toUpperCase(), 'lbl') + (opts.clear ? '' : txt(60, 128, opts.title || (P.exclusive ? lvOn.at(-1).say : lvOn.length === 1 ? 'The foundation only: the core, bare' : lvOn.length === P.levels.length ? 'Fully built: every level' : lvOn.length > 3 ? 'Foundation + ' + (lvOn.length - 1) + ' levels' : lvOn.slice(1).map(L => P.rooms[L.rows[0]] ? L.say.split(':')[0] : L.name).join(' + ')), 'title'));
 
     /* 1 · site plan: the land, its grid and its measurements */
     const sx0 = X(bx0), sx1 = X(bx1), sy0 = Y(by1), sy1 = Y(by0);
@@ -71,7 +72,7 @@
       for (let n = 0; n < 6 && placed.some(([qx, qy]) => Math.hypot(qx - mx, qy - my) < (long ? 70 : 40)); n++) my += long ? 64 : 30; // step clear of the core and of other labels
       placed.push([mx, my]);
       const w = 16 + nm.length * 12.8;
-      b += `<rect x="${f(mx - w / 2)}" y="${f(my - 22)}" width="${f(w)}" height="${long ? 48 : 30}" fill="#fff" stroke="none" opacity=".86"/>` + txt(mx, my - 2, nm.toUpperCase(), 'rm', 'middle') + (long ? txt(mx, my + 20, a.toFixed(1) + ' m²', 'dm', 'middle') : ''); });
+      b += `<rect x="${f(mx - w / 2)}" y="${f(my - 22)}" width="${f(w)}" height="${long ? 48 : 30}" fill="#fff" stroke="none" opacity=".86"/>`.repeat(opts.clear ? 0 : 1) + txt(mx, my - 2, nm.toUpperCase(), 'rm', 'middle') + (long ? txt(mx, my + 20, a.toFixed(1) + ' m²', 'dm', 'middle') : ''); });
 
     /* 3 · the foundation: the core */
     const c = ap(TOP, coreAt(kind, grow)), kx = X(c[0]), ky = Y(c[1]);
@@ -103,8 +104,8 @@
     /* 6 · title block */
     const tb = (x, y, w, h, k, v, cls = 'tv') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke-width="1"/>` + txt(x + 14, y + 24, k, 'lbl') + txt(x + 14, y + 60, v, cls);
     b += tb(1500, 1290, 420, 150, 'GLYPH', Gl.name, 'tbig') + tb(1920, 1290, 420, 75, 'CORE', Gl.core.name.split(':')[0]) + tb(1920, 1365, 210, 75, 'SCALE', '1 u = 10 m') + tb(2130, 1365, 210, 75, 'SHEET', opts.sheet || 'P-' + (kind + 1));
-    b += txt(60, 1470, 'Grown, not cut. Every line is drawn from glyphs/glyphs.js. Dotted: proposed, not built yet.', 'sm');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><style>text{font:20px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;fill:#000;stroke:none}.lbl{font-size:15px;letter-spacing:.24em;opacity:.7}.lbl2{font-size:16px;letter-spacing:.16em}.title{font-size:42px;letter-spacing:0}.rm{font-size:17px;letter-spacing:.14em}.rm2{font-size:26px}.rm3{font-size:18px;text-decoration:underline}.dm{font-size:16px;opacity:.85}.gb{font-size:16px}.sm{font-size:18px;opacity:.8}.tv{font-size:21px}.tbig{font-size:36px}</style><rect width="${W}" height="${H}" fill="#fff" stroke="none"/>${b}</svg>\n`;
+    if (!opts.clear) b += txt(60, 1470, 'Grown, not cut. Every line is drawn from glyphs/glyphs.js. Dotted: proposed, not built yet.', 'sm');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"><style>text{font:20px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;fill:#000;stroke:none}.lbl{font-size:15px;letter-spacing:.24em;opacity:.7}.lbl2{font-size:16px;letter-spacing:.16em}.title{font-size:42px;letter-spacing:0}.rm{font-size:17px;letter-spacing:.14em}.rm2{font-size:26px}.rm3{font-size:18px;text-decoration:underline}.dm{font-size:16px;opacity:.85}.gb{font-size:16px}.sm{font-size:18px;opacity:.8}.tv{font-size:21px}.tbig{font-size:36px}</style>${opts.clear ? '' : `<rect width="${W}" height="${H}" fill="#fff" stroke="none"/>`}${b}</svg>\n`;
   }
 
   const api = { sheet, M_UNIT };

@@ -22,7 +22,7 @@ const lines = (x, y, ls, cls = '', gap = 30) => ls.map((l, i) => `<text x="${x}"
 const STAGES = { // v for glyphs/glyphs.js shape(), and what the stage means in the lore
   faith: [[0, 'The root. The Spirit enters: a faint light'], [.22, 'The points grow out of the light'], [1, 'The light of the world']],
   ai: [[0, 'No AI: one dull cube, powerless'], [1, 'The AI wakes it. Context'], [3, 'Memory and Standards'], [6, 'All six layers']],
-  resume: [[0, 'A closed bud'], [.45, 'Opening, from the outside in'], [[1, 0], 'Ten years open']],
+  resume: [[0, 'A closed bud'], [.45, 'Growing from the centre out: the first years'], [[1, 0], 'Ten years open']],
   davar: [[0, 'Rough rock: a classroom idea'], [2.2, 'The idea shapes it'], [5, 'It turns to Scripture']],
 };
 const SHEETS = [
