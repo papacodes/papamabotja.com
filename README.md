@@ -24,6 +24,7 @@ Papa Mabotja's personal site. Plain HTML, CSS and a little JavaScript, no framew
   - `versions/`: earlier versions of `story.js`: `story-film.js` (filmed tabernacle), `story-walk.js` (painted walk-through), `story-shadows.js` (shadows on linen). For an exact copy of the filmed site, use commit `843bc4c`.
   - Extra `.view` divs are the still pictures shown when an act is a plain section.
   - `[data-load]`: "What are you carrying?"
+- `card.css`: the Scripture card, Davar's night quote card from the videos. Every verse sits on one (`.page`): reference, who is speaking (`data-by`, "The Bible says" if left out), the verse, and Davar's name along the bottom. The whole card opens the verse.
 - `.in-davar`: every scripture reference opens that verse at `davarapp.co.za/verse/<book>/<chapter>/<verse>`. Give any new reference the same link.
   Its Davar mark only shows on hover or tap, unless the reference has `lone` (one scripture, on its own, with nothing blue beside it).
 - `.cue`: the "Keep scrolling" button. It rests at the bottom through the story and plays the next part when pressed.
