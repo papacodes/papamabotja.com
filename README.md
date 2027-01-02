@@ -8,8 +8,9 @@ Papa Mabotja's personal site. Plain HTML, CSS and a little JavaScript, no framew
 - `resume/index.html`: his résumé, locked. Without the private link it shows a closed bud and a way to ask for one. With it, a crystal flower opens year by year, then the plain version, which also prints. **Never commit the readable résumé: this repo is public.** Only `resume/resume.json` (scrambled) belongs here. How to edit it or change the link: `tools/lock-resume.mjs`. It has `noindex`, and it stands on its own: nothing on it links to the other pages.
 - `davar/index.html`: why he built Davar. A rough stone finds its shape, and lights up when the idea turns to Scripture. The product itself stays on davarapp.co.za.
 - `pages.css`: the shared look of those three pages.
-- `assets/blueprint-*.svg`: each crystal as a technical drawing, used behind long text (`.plan`). Drawn from the real shapes in `crystals.js` by `node tools/blueprints.mjs`; run it again if a shape changes.
-- `crystals.js`, `crystals.css`: the four crystals, drawn live with WebGL, no image files. `<footer class="worlds">` shows every page but the one you're on, Faith biggest. `<div class="scene" data-stone>` is the scroll scene. Without WebGL 2 the footer is plain links.
+- `assets/blueprint-*.svg`: each crystal as a technical drawing, used behind long text (`.plan`). Drawn from the real shapes in `glyphs/glyphs.js` by `node tools/blueprints.mjs`; run it again if a shape changes.
+- `glyphs/glyphs.js`: **the one source of truth for the four glyphs**: shapes, colours, cores, stages, smoke and lore. The site, the blueprints, the videos and the link page all use it, so change a glyph here and nowhere else. `glyphs/render.js` draws them (also frame by frame for videos: `manual: true`).
+- `crystals.js`, `crystals.css`: places the glyphs on the page, with no image files. `<footer class="worlds">` shows every page but the one you're on, Faith biggest. `<div class="scene" data-stone>` is the scroll scene. Without WebGL 2 the footer is plain links.
 - The first Tech page and the Faith/Tech chooser are in commit `6454a38`.
 - `flow.js`, `flow.css`: loading and motion (blurred previews that pull into focus, a progress line that only shows on slow connections, scroll reveals, prefetch).
   - `data-words`: a verse lights up word by word on scroll.
