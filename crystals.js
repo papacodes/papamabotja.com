@@ -24,10 +24,15 @@
         });
       } });
       if (!E) { f.classList.add('flat'); return; }
-      if (links.some(a => id(a) === 0)) { // Faith: the light grows, and the points with it, when someone comes near
-        let v = G.FAITH_REST; const g0 = E.st[0];
-        E.before = E => { v += ((g0.th || g0.tl ? 1 : G.FAITH_REST) - v) * (still ? 1 : .035); G.shape(0, E.grow, g0, v); };
-        if (still) E.before(E);
+      { // every glyph grows when someone comes near: from its resting stage to full, at a steady pace, so the stages arrive one by one
+        const ids = links.map(id), p = ids.map(() => 0), c01 = x => Math.min(1, Math.max(0, x)); let last = 0;
+        E.before = E => {
+          const now = performance.now() / 1000, dt = last ? Math.min(.1, now - last) : 0; last = now;
+          ids.forEach((i, k) => { const g = E.st[i], F = GLYPHS[i].footer, want = g.th || g.tl ? 1 : 0, th = g.th;
+            p[k] = still ? want : c01(p[k] + (want ? dt / F.up : -dt / (F.up * .7)));
+            G.shape(i, E.grow, g, F.rest + (F.full - F.rest) * p[k], p[k]); g.th = th; }); // the stage sets the light; the hover still says how awake it is
+        };
+        E.before(E);
       }
       links.forEach(a => {
         const g = E.st[id(a)], b = a.querySelector('b'), name = b.textContent, out = a.host !== location.host;

@@ -25,7 +25,7 @@ vec3 HOT;
 vec3 inner(vec3 a,vec3 d,float L,float j,inout float tr){vec3 s=vec3(0);float st=L/4.;for(int i=0;i<4;i++){vec3 p=a+d*st*(float(i)+j);float v=n3(p*3.1+4.),w=n3(p*7.3-2.);float q=length((p-HT)*vec3(1.,KD<.5?.62:1.,1.));float wave=.5+.5*sin(q*5.-T*2.3);
   float veil=smoothstep(.5,.78,v)*.8+.25;float cr=smoothstep(.028,.0,abs(n3(p*2.3+11.)-.5))*smoothstep(.35,.6,w);
   float h=exp(-q*q*5.5)*(.5+1.5*PU)+exp(-q*1.25)*(.20+.46*PU)*(.7+.6*wave*PU);
-  vec3 CI=mix(C,vec3(1.,.74,.3),HG*exp(-q*q*5.));s+=tr*st*(CI*h*(1.1+1.6*veil)+HOT*(exp(-q*q*17.)*(.5+2.6*PU)+cr*h*2.6)+(KD<.5?HOT*exp(-q*q*45.)*2.2:vec3(0)));tr*=exp(-st*(.35+1.5*veil*.8));}return s;}
+  vec3 CI=mix(C,vec3(1.,.74,.3),HG*exp(-q*q*mix(26.,5.,clamp(PU,0.,1.))));/* the gold stays a seed while the stone is dim, and spreads as the light grows */s+=tr*st*(CI*h*(1.1+1.6*veil)+HOT*(exp(-q*q*17.)*(.5+2.6*PU)+cr*h*2.6)+(KD<.5?HOT*exp(-q*q*45.)*2.2:vec3(0)));tr*=exp(-st*(.35+1.5*veil*.8));}return s;}
 void main(){vec2 q=(gl_FragCoord.xy/PX-CC)/SC;HOT=mix(C,vec3(1),KD>2.5?.34:.62);HOT=mix(HOT,vec3(1.,.74,.3)*1.15,HG);mat3 I=transpose(M);vec3 sum=vec3(0);float cov=0.;float jt=.5+.45*(h3(vec3(gl_FragCoord.xy,3.))-.5);
  for(int z=0;z<1;z++){vec2 q2=q;vec3 o=I*vec3(q2,4.),d=I*vec3(0,0,-1);float t;vec3 n;int id=scene(o,d,t,n);if(id<0)continue;cov=1.;vec3 c=vec3(0),th=vec3(1);float tr=1.;
   for(int b=0;b<3;b++){ // in and out of the stones, bending each time

@@ -11,27 +11,31 @@
       core: { name: "The Holy Spirit's light", at: 'a small seed in the root' },
       lore: 'It starts as one plain stone. The Holy Spirit enters it as a very faint light, and that light is where the growth comes from. As the points grow, the light grows brighter, until it shines: "Ye are the light of the world" (Matthew 5:14). The light is His, not the stone\'s (2 Corinthians 4:7).',
       stages: 'v: 0 the root with a faint light, 1 fully grown and bright',
+      footer: { rest: .4, full: 1, up: 1.4 }, // before anyone comes near: a few faint points
       smoke: { rest: .20, awake: 2.4 } }, // the main thing on the site: the only glyph that smokes hard when chosen
     { id: 'ai', name: 'AI workflow', colour: '#05E05C', form: 'Six cubes grown through each other, like green fluorite',
       core: { name: 'The AI itself: Claude, GPT and the rest', at: 'inside the first cube' },
       lore: 'Without the AI the glyph is powerless: one dull cube, a new chat that starts from zero. Context wakes it, then Memory, Standards, Rituals, Skills and Agents each grow another cube around it.',
       stages: 'v: 0 one dull cube, 1 Context, 2 Memory, 3 Standards, 4 Rituals, 5 Skills, 6 Agents, 7 awake',
       layers: ['Context', 'Memory', 'Standards', 'Rituals', 'Skills', 'Agents'],
+      footer: { rest: 1.3, full: 6.4, up: 2.1 }, // at rest the AI and Context: one lit cube. Near: the layers pop up one by one
       smoke: { rest: .12, awake: .42 } },
     { id: 'resume', name: 'Résumé', colour: '#FF2A3D', form: 'A flower of 18 thin blades, an invented form',
       core: { name: 'Passion for coding', at: 'the centre of the bud' },
       lore: 'Ten years of coding grew out of one passion. It starts as a closed bud and opens from the outside in, year by year; the passion at its centre shows once it is open.',
       stages: 'v: 0 a closed bud, 1 fully open; awake: 0 to 1',
+      footer: { rest: .12, full: 1, up: 1.8 }, // at rest a bud; near: it opens from the outside in
       smoke: { rest: .12, awake: .42 } },
     { id: 'davar', name: 'Davar', colour: '#FF5A1F', form: 'One rounded, many-sided stone, like garnet',
       core: { name: 'The Word', at: 'deep in the rough rock' },
       lore: 'Rough, dark rock while it is only a classroom idea. The idea shapes it, and it lights up when the idea turns to Scripture.',
       stages: 'v: 0 rough rock, 1 to 3 the idea shapes it, 4 it turns to Scripture, 5 finished, 6 awake',
+      footer: { rest: 1.2, full: 5.4, up: 1.9 }, // at rest rough rock; near: it takes shape and lights when it turns to Scripture
       smoke: { rest: .12, awake: .42 } },
   ];
   const SCENE_SMOKE = [.20, 1.30]; // the big single stone at the top of /ai/, /resume/ and /davar/
   const CORE_GOLD = 1; // Faith's core is gold: the Holy Spirit is God's presence, and gold means His presence on the faith page (Papa, 2027-01-02). The stone stays blue
-  const FAITH_REST = .4; // the footer's Faith before anyone comes near: a few points, faintly lit. 0 = the root alone, 1 = fully grown
+  // each glyph's footer: rest and full are stages (units above); up is the seconds it takes to grow when someone comes near
 
   const COL = [[.10, .34, 1], [.02, .88, .36], [1, .05, .11], [1, .125, 0]];
 
@@ -107,7 +111,7 @@
       g.open = ease(c01(v / .8)); g.lum = .35 + .65 * ease(c01(v)); g.th = .5 * awake; }
   }
 
-  const api = { GLYPHS, COL, HEART, GAIN, FIT, SCENE_SMOKE, CORE_GOLD, FAITH_REST, rows, range, dt, cross, nm, coreAt, shape };
+  const api = { GLYPHS, COL, HEART, GAIN, FIT, SCENE_SMOKE, CORE_GOLD, rows, range, dt, cross, nm, coreAt, shape };
   root.Glyphs = Object.assign(root.Glyphs || {}, api);
   if (typeof module === 'object' && module.exports) module.exports = root.Glyphs;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
